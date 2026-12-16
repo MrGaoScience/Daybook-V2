@@ -1,0 +1,15 @@
+{
+  "name": "Daybook teacher planner",
+  "short_name": "Daybook",
+  "description": "A personal teacher planner: timetable, lessons, homework, marking, tests and seating plans.",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f3d33",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
