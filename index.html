@@ -59,8 +59,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
 .tag.y{background:var(--acc);color:var(--accink);border-color:transparent}
 /* day list */
 .day{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.day li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.day .t{font:600 26px/1 Outfit,sans-serif;white-space:nowrap}.day .t small{display:block;font:14px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute);margin-top:6px}
+.day li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.day .t{font:600 22px/1 Outfit,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}.day .t .te{font:inherit;color:inherit}.day .t small{display:block;font:14px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute);margin-top:6px}
 .lesson{border-left:6px solid var(--c,#888);padding:2px 0 2px 14px}
 .lesson h3{margin:6px 0 4px;font-size:19px}
 .lesson .plan{white-space:pre-wrap;color:var(--mute);font-size:15px;max-height:4.6em;overflow:hidden}
@@ -139,7 +139,7 @@ td.off{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line)
 .dg thead th{background:var(--panel)}.dg th.rl{width:128px;background:var(--panel);font-weight:700;font-size:13px;text-align:left}.dg th.rl small{display:block;font-weight:400;color:var(--mute)}
 .dg tr.thin th.rl,.dg tr.thin td{padding-top:3px;padding-bottom:3px}.dg td.brkc{background:color-mix(in srgb,var(--panel) 70%,var(--line));color:var(--mute)}
 .dg td.gap{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px)}.dg td.closedcol{background:var(--panel);text-align:center;vertical-align:middle;color:var(--mute);font-weight:700}
-.dg .ul{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px}.dg .ul .mute{font-weight:400}
+.dg .ul{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px}.dg .ul .mute{font-weight:400}.dg .ul .tr{font-weight:600;color:var(--ink);opacity:.7;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dg.wk td{height:auto;width:auto}.dg.wk td,.dg.wk tbody th{height:var(--rowh,78px)}.dg.wk tr.thin td,.dg.wk tr.thin th{height:28px;padding-top:4px;padding-bottom:4px}.dg.wk tr.thin th.rl small{display:inline;margin-left:5px}.dg.wk tr.thin th.rl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}.dg.wk tr.thin th.rl small{font-size:12px;margin-left:3px}
 .dg.wk.compact tr.thin td,.dg.wk.compact tr.thin th{height:18px;padding-top:1px;padding-bottom:1px;font-size:12px}.dg.wk.compact tr.thin th.rl small{display:inline;margin-left:4px}.dg.wk.compact td .ev{display:none}.dg.wk.compact .lt,.dg.wk.compact .cn,.dg.wk.compact .ul{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dg.wk.compact td{padding-top:3px;padding-bottom:3px}.dg.wk.compact .dn{width:30px;height:30px;font-size:17px}.dg.wk.compact thead th{padding-top:4px;padding-bottom:4px}.dg th.rl .rlt{font-weight:400;color:var(--mute)}.dg.wk td.free{cursor:default}.dg.wk td.slot{cursor:pointer}.dg.wk.tight td .cn,.dg.wk.tight td .lt{display:inline}.dg.wk.tight td .lt::before{content:' · '}.dg.wk.tight td:not(.brkc):not(.slot){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0}.dg.wk.tight th.rl small{display:inline;margin-left:4px}.dg.wk.tight th.rl{white-space:nowrap}.dg.wk.tight th.rl,.dg.wk.tight td{padding-top:2px;padding-bottom:2px}.dg.wk.tight thead th{padding-top:2px;padding-bottom:2px}.dg.wk.tight td .ul{display:inline;margin-right:6px}
 .dg.ttg td.ttc{padding:4px}.dg.ttg select{width:100%;min-height:36px;font-size:14px;padding:4px 6px}
@@ -154,7 +154,7 @@ td.off{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line)
 .dg.ttg td.brkc{background:color-mix(in srgb,var(--panel) 70%,var(--line))}.dg.ttg td.brkc select{background:var(--bg)}
 .hub{padding:6px 16px}.hubrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.hubrow:last-of-type{border-bottom:0}
 .steps li:has(.stepbtn){padding:0}.steps li:has(.stepbtn)::before{content:none}.steps li .stepbtn{display:block;border:0;background:none;margin:0;min-height:0;font:inherit;line-height:inherit;color:inherit;cursor:pointer;padding:6px 12px;border-radius:999px}.steps li .stepbtn::before{content:counter(s) ". "}
-.dg.wk td,.dg.wk th.rl,.dg.wk th.rl small,.dg.wk .ul,.dg.wk .cn,.dg.wk .lt,.dg.wk td .small,.dg.wk td .ev{font-size:14px}.dg.wk .ul{font-style:normal}
+.dg.wk td,.dg.wk th.rl,.dg.wk th.rl small,.dg.wk .cn,.dg.wk .lt,.dg.wk td .small,.dg.wk td .ev{font-size:14px}.dg.wk .ul{font-size:13px}.dg.wk .ul{font-style:normal}
 @media(max-width:860px){.dg.wk td,.dg.wk th.rl,.dg.wk th.rl small,.dg.wk .ul,.dg.wk .cn,.dg.wk .lt,.dg.wk td .small{font-size:13px}}
 @media(max-width:560px){.dg.wk td,.dg.wk th.rl,.dg.wk th.rl small,.dg.wk .ul,.dg.wk .cn,.dg.wk .lt,.dg.wk td .small{font-size:11.5px}}
 .rmtask{min-height:30px;padding:0 10px;font-size:13px;flex:none}.side .tasklist li{display:flex;align-items:center;gap:10px}
@@ -208,7 +208,7 @@ td.off{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line)
 .check{width:22px;height:22px;min-height:0;accent-color:var(--pri);flex:none}
 @media(max-width:860px){.app{grid-template-columns:1fr}.rail{position:sticky;height:auto;padding:8px;display:flex;align-items:center;gap:6px;overflow-x:auto;z-index:5}
 .brand{padding:0 8px;font-size:20px}.nav{display:flex;gap:4px}.nav a{white-space:nowrap;flex:none}.brand{flex:none}.status{display:none}.grid2,.cols4{grid-template-columns:1fr}}
-@media(max-width:600px){.day li{grid-template-columns:64px minmax(0,1fr);gap:10px}.day .t{font-size:20px}table{font-size:13px}
+@media(max-width:600px){.day li{grid-template-columns:108px minmax(0,1fr);gap:10px}.day .t{font-size:15px}.day li.brkli .t{font-size:13px}table{font-size:13px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.lesson{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
@@ -577,7 +577,7 @@ function vToday(){
   const d=ui.day,sl=slotsFor(d),cl=closureAt(d);
   let body;
   if(!sl.length) body=`<div class="card"><h3>${cl?esc(cl.label):!schoolDay(d)?'Weekend':!inTerm(d)?'Outside term dates':'No periods set up'}</h3><p class="mute">No lessons on this day.</p></div>`;
-  else body=`<ul class="day">${mergeBreaks(sl,d).map(s=>{if(s.brk){const v=slotVal(d,'b:'+s.b.id),bc=cls(v);return`<li class="brkli slotli" data-act="dayslot" data-d="${d}" data-id="b:${esc(s.b.id)}" tabindex="0" title="Add a duty for this day"><div class="t">${esc(s.b.start)}</div><div class="small mute">${esc(s.b.label)}${s.b.end?' · until '+esc(s.b.end):''}${bc?` · <span class="duty" style="color:${esc(bc.colour)}">${esc(bc.name)}</span>`:isAct(v)?` · ${actChip(v)}`:''}${dayOv(d+'|b:'+s.b.id)!==undefined?' <span class="tag">This day only</span>':''}</div></li>`}const c=cls(s.classId),L=lessonOf(s);return`<li${c?'':` class="slotli" data-act="dayslot" data-d="${d}" data-id="${esc(s.p.id)}" tabindex="0" title="Add a class or duty for this day"`}><div class="t">${esc(s.p.start)}<small>${esc(s.p.label)} · ${esc(s.p.end)}</small></div><div>${c?`<div class="lesson" style="--c:${esc(c.colour)}"><div class="row">${chip(c)}${c.room?`<span class="tag">${esc(c.room)}</span>`:''}${s.ov?'<span class="tag">This day only</span>':''}${L&&L.taught?'<span class="tag y">Taught</span>':''}</div>
+  else body=`<ul class="day">${mergeBreaks(sl,d).map(s=>{if(s.brk){const v=slotVal(d,'b:'+s.b.id),bc=cls(v);return`<li class="brkli slotli" data-act="dayslot" data-d="${d}" data-id="b:${esc(s.b.id)}" tabindex="0" title="Add a duty for this day"><div class="t">${esc(s.b.start)}${s.b.end?`<span class="te"> – ${esc(s.b.end)}</span>`:''}</div><div class="small mute">${esc(s.b.label)}${bc?` · <span class="duty" style="color:${esc(bc.colour)}">${esc(bc.name)}</span>`:isAct(v)?` · ${actChip(v)}`:''}${dayOv(d+'|b:'+s.b.id)!==undefined?' <span class="tag">This day only</span>':''}</div></li>`}const c=cls(s.classId),L=lessonOf(s);return`<li${c?'':` class="slotli" data-act="dayslot" data-d="${d}" data-id="${esc(s.p.id)}" tabindex="0" title="Add a class or duty for this day"`}><div class="t">${esc(s.p.start)}${s.p.end?`<span class="te"> – ${esc(s.p.end)}</span>`:''}<small>${esc(s.p.label)}</small></div><div>${c?`<div class="lesson" style="--c:${esc(c.colour)}"><div class="row">${chip(c)}${c.room?`<span class="tag">${esc(c.room)}</span>`:''}${s.ov?'<span class="tag">This day only</span>':''}${L&&L.taught?'<span class="tag y">Taught</span>':''}</div>
     ${L?`<h3>${esc(L.title||'Untitled lesson')}</h3><div class="plan">${esc(L.plan)}</div>${L.homework?`<p class="small"><b>Homework:</b> ${esc(L.homework)}</p>`:''}${resHTML(L.resources)}`:`<p class="free">Nothing planned yet.</p>`}
     <div class="row" style="margin-top:8px"><button class="sm" data-act="edit" data-k="${s.key}">${L?'Open plan':'Plan lesson'}</button>${L?`<button class="sm" data-act="taught" data-k="${s.key}">${L.taught?'Mark not taught':'Mark taught'}</button>`:''}</div></div>`:(isAct(s.classId)?`<p class="free">${actChip(s.classId)}${s.ov?' <span class="tag">This day only</span>':''}</p>`:`<p class="free">Free period${s.ov?' <span class="tag">This day only</span>':''}</p>`)}</div></li>`}).join('')}</ul>`;
   const ev=eventsOn(d);
@@ -769,7 +769,7 @@ function dayGrid(cols,cell,opts={}){
     if(P[ri]){skip[ci]=ri+P[ri].span;return cell(P[ri].items,{rowspan:P[ri].span,rowLabel:rowLab[ri],col:c,unique:it=>it.label!==rowLab[ri]})}
     let r2=ri+1;while(r2<starts.length&&!P[r2])r2++;skip[ci]=r2;return`<td class="gap" rowspan="${r2-ri}"></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 }
-const tRange=i=>esc(i.start)+(i.end?'–'+esc(i.end):'');
+const tRange=i=>esc(i.start)+(i.end?' – '+esc(i.end):'');
 function bellItems(key){return[...S.periods.map(p=>({p,...ptimes(p,key)})).filter(x=>!x.off).map(x=>({kind:'lesson',label:x.p.label,start:x.start,end:x.end,p:x.p})),...bellsFor(key).map(b=>({kind:'break',label:b.label,start:b.start,end:b.end,b}))]}
 function glance(keys){
   return dayGrid(keys.map(k=>({head:keyShort(k),items:bellItems(k)})),(its,o)=>`<td rowspan="${o.rowspan}" class="${its.some(i=>i.kind==='lesson')?'':'brkc'}">${its.map(i=>`<div>${o.unique(i)?`<b>${esc(i.label)}</b> `:''}<span class="small">${tRange(i)}</span></div>`).join('')}</td>`,{cls:'glance'});
@@ -796,7 +796,7 @@ function vWeek(){
     const L=its.find(i=>i.kind==='lesson');const d=o.col.date;
     if(!L){const Bk=its[0],v=slotVal(d,'b:'+Bk.b.id),bc=cls(v);
       return`<td rowspan="${o.rowspan}" class="brkc slot" data-act="dayslot" data-d="${d}" data-id="b:${esc(Bk.b.id)}" tabindex="0" title="Add a duty for this day">${its.filter(o.unique).map(i=>`<div class="small">${esc(i.label)} <span class="mute">${tRange(i)}</span></div>`).join('')}${bc?`<div class="cn" style="--c:${esc(bc.colour)}">${esc(bc.name)}</div>`:isAct(v)?`<div class="cn" style="--c:var(--ink)">${esc(actText(v))}</div>`:''}</td>`}
-    const s=L.s,c=cls(s.classId),Ls=lessonOf(s),ovm=s.ov?'<div class="ev">This day only</div>':'',tag=o.unique(L)?`<div class="ul">${esc(L.label)} <span class="mute">${tRange(L)}</span></div>`:'';
+    const s=L.s,c=cls(s.classId),Ls=lessonOf(s),ovm=s.ov?'<div class="ev">This day only</div>':'',tag=o.unique(L)?`<div class="ul">${esc(L.label)} <span class="tr">${tRange(L)}</span></div>`:`<div class="ul"><span class="tr">${tRange(L)}</span></div>`;
     if(!c)return`<td rowspan="${o.rowspan}" class="free slot" data-act="dayslot" data-d="${d}" data-id="${esc(s.p.id)}" tabindex="0" title="Add a class or duty for this day">${nowLine(s.p,d)}${tag}${isAct(s.classId)?`<div class="cn" style="--c:var(--ink)">${esc(actText(s.classId))}</div>`:''}${ovm}</td>`;
     return`<td rowspan="${o.rowspan}" class="has" style="--c:${esc(c.colour)}" data-act="edit" data-k="${s.key}" tabindex="0">${nowLine(s.p,d)}${tag}<div class="cn">${esc(c.name)}</div><div class="lt">${Ls?esc(Ls.title):''}</div>${Ls&&Ls.taught?'<div class="ev">✓ taught</div>':''}${ovm}</td>`},{cls:'wk',corner:'Period',empty:'No school days in this week.'});
   return `<div class="top"><div style="flex:1 1 260px"><h1 style="margin:0">${wn?esc(wn):'Week of '+fmt(m,{day:'numeric',month:'long'})}</h1>${sub?`<p class="mute" style="margin:4px 0 0">${esc(sub)}</p>`:''}</div><div class="row"><button class="sm" data-act="week" data-n="-7" aria-label="Previous week">←</button><button class="sm" data-act="week" data-n="0">This week</button><button class="sm" data-act="week" data-n="7" aria-label="Next week">→</button></div></div>
