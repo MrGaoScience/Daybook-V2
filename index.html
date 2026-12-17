@@ -101,8 +101,27 @@ td.off{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line)
 .ttprev{font-size:13px}.ttprev td{min-width:90px;height:34px}
 .bar i.indet{width:35%;animation:indet 1.2s ease-in-out infinite alternate}@keyframes indet{from{margin-left:0}to{margin-left:65%}}
 .wt{width:auto;min-width:100%}.wt th{vertical-align:bottom;min-width:110px;font-size:13px}.wt th .wh{display:block;border:0;background:none;padding:0;min-height:0;text-align:left;font:700 14px "Atkinson Hyperlegible",sans-serif;text-decoration:underline dotted;cursor:pointer;white-space:normal}.wt th>span{display:block}
+.wt td.wc{white-space:nowrap}.wt tbody td,.wt tbody th{vertical-align:middle}.wcm{border:0;background:none;min-height:0;min-width:0;padding:3px;margin-left:2px;color:var(--mute);opacity:.4;vertical-align:middle;cursor:pointer;border-radius:6px;line-height:0}.wcm:hover,.wcm:focus-visible{opacity:1}.wcm.has{opacity:1;color:var(--ink);--bf:color-mix(in srgb,var(--acc) 55%,transparent)}
+.wtbar{margin:20px 0 10px;gap:10px 14px}.wtadd{margin-top:12px}
+.popmode{grid-template-columns:1fr!important}.popmode .rail{display:none!important}.popmode main{padding:14px clamp(12px,2vw,24px)}.popmode .wtbar{margin-top:0}.popmode .wtwrap{max-height:calc(100vh - 140px);overflow:auto}.popmode .wt thead th{position:sticky;top:0;background:var(--panel);z-index:2}.popmode .wt thead th.wn{z-index:4}.popmode .wt th:last-child,.popmode .wt td:last-child{display:none}.popmode .sample{display:none}
 .wt .wn{position:sticky;left:0;z-index:2;background:var(--panel);text-align:left;min-width:150px;white-space:nowrap;font-size:14px}.wt td.wc{text-align:center;vertical-align:middle}.wt td.all{color:var(--good);font-weight:700}.wt tbody tr:hover td{background:color-mix(in srgb,var(--panel) 60%,var(--bg))}
-.stuapp{display:block!important}.stuapp .rail{display:none}main.stu{max-width:640px;margin:0 auto;padding:clamp(20px,5vw,48px) 18px}
+.stuapp{display:block!important;min-height:100vh;color-scheme:light;--ink:#14304a;--mute:#5a7186;--line:#d6e3ee;--panel:#ffffff;--bg:#eef5fb;--good:#14895b;--acc:#ffc93c;
+  background:#eef5fb url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'><g fill='none' stroke='%237fa6c4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='.5'><path d='M70 40l30 17v35l-30 17-30-17V57z'/><path d='M70 52l20 11.5v23L70 98 50 86.5v-23z' opacity='.6'/><ellipse cx='310' cy='80' rx='46' ry='17'/><ellipse cx='310' cy='80' rx='46' ry='17' transform='rotate(60 310 80)'/><ellipse cx='310' cy='80' rx='46' ry='17' transform='rotate(-60 310 80)'/><circle cx='310' cy='80' r='5' fill='%237fa6c4'/><path d='M190 180h24M196 180v34l-26 46a8 8 0 0 0 7 12h50a8 8 0 0 0 7-12l-26-46v-34'/><path d='M180 250h44' opacity='.6'/><path d='M40 300c15-24 30-24 45 0s30 24 45 0 30-24 45 0'/><path d='M330 230c-20 20-20 40 0 60s20 40 0 60M360 230c20 20 20 40 0 60s-20 40 0 60M336 250h18M336 280h18M336 320h18M336 350h18'/><path d='M120 370h40v6a14 14 0 0 1-14 14h-12a14 14 0 0 1-14-14z'/><path d='M124 370v-26M156 370v-26' opacity='.6'/><path d='M250 360l20-40 20 40M262 345h16' opacity='.7'/></g></svg>") 0 0/420px 420px;color:var(--ink)}
+.stuapp .rail{display:none}main.stu{max-width:980px;margin:0 auto;padding:clamp(14px,4vw,40px) clamp(12px,3vw,28px) 28px}
+.stuhead{background:#fff;border-radius:18px;box-shadow:0 1px 2px #14304a14,0 8px 28px #14304a12;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:clamp(18px,3vw,28px);border-top:8px solid #1f6fb2}
+.stuhead .brand{padding:0;margin:0 0 6px;color:#1f6fb2;font-size:15px}.stuhead .brand i{background:#ffc93c}
+.stuhead h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.05;color:#14304a}.stuhead .meta{margin:8px 0 0;color:var(--mute)}
+.ring{display:grid;place-items:center;position:relative;width:118px;height:118px}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.ring b{font:700 26px/1 Outfit,sans-serif;color:#14304a}.ring span{display:block;font-size:13px;color:var(--mute);text-align:center;margin-top:2px}
+.stugrid{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.stugrid li{align-content:start;background:#fff;border-radius:14px;box-shadow:0 1px 2px #14304a12,0 4px 16px #14304a0d;padding:16px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;align-items:start;border-left:6px solid #e5b33a}
+.stugrid li.ok{border-left-color:#14895b}.stugrid li.late{border-left-color:#c8423b}
+.stugrid .mk{width:32px;height:32px;border-radius:50%;border:2px solid #c9d8e5;display:grid;place-items:center;font-weight:700;color:#fff;grid-row:span 2}.stugrid li.ok .mk{background:#14895b;border-color:#14895b}
+.stugrid .tt{font-weight:700;font-size:17px;line-height:1.3}.stugrid .sub{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:#fff3d6;color:#7a5200}.ok .pill{background:#dcf3e8;color:#0d6a45}.late .pill{background:#fde3e1;color:#9c2a24}
+.tnote{grid-column:2;margin:8px 0 0;background:#eef5fb;border-radius:10px;padding:9px 12px;font-size:15px;line-height:1.45;position:relative;white-space:pre-wrap;overflow-wrap:anywhere}.tnote b{display:block;font-size:12px;color:#1f6fb2;margin-bottom:2px}
+.stuempty{background:#fff;border-radius:14px;padding:18px;color:var(--mute);grid-column:1/-1}
+.stufoot{margin:22px 0 0;text-align:center;font-size:13px;color:var(--mute)}.stuapp .card{background:#fff}
+@media(max-width:560px){.stuhead{grid-template-columns:1fr}.ring{width:96px;height:96px;justify-self:start}.ring b{font-size:21px}}
 .stulist{list-style:none;padding:0;margin:18px 0 0}.stulist li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .stulist .mk{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700}.stulist li.ok .mk{background:var(--good);border-color:var(--good);color:#fff}
 .stulist .tt{display:flex;flex-direction:column}.stulist .st{font-size:14px;font-weight:700;color:var(--mute)}.stulist li.ok .st{color:var(--good)}
@@ -545,7 +564,7 @@ window.addEventListener('hashchange',route);
 
 function keep(){setTimeout(()=>{const a=document.activeElement,ds=a&&a!==document.body?Object.entries(a.dataset):[];const sel=ds.length?ds.map(([k,v])=>`[data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${CSS.escape(v)}"]`).join(''):null;
   const open=[...document.querySelectorAll('details[open][data-k]')].map(d=>d.dataset.k);render();open.forEach(k=>{const d=document.querySelector(`details[data-k="${CSS.escape(k)}"]`);if(d)d.open=true});if(sel){const n=document.querySelector(sel);if(n)n.focus()}},0)}
-function render(){applyTheme();if(ui.wiz!=null){$('#nav').innerHTML='';$('#main').innerHTML=vWizard();return}nav();const fb=fileBar();const f={today:vToday,week:vWeek,classes:vClasses,rooms:vRooms,tasks:vTasks,cover:vCover,setup:vSetup}[ui.view];$('#main').innerHTML=fb+(S.settings.sample?`<p class="sample">Showing sample classes and lessons so you can try things out. When you're ready, go to Setup and tap Clear sample data — the setup wizard opens so you can enter your own.</p>`:'')+f();fitWeek();const tw=document.querySelector('.wk th.today');if(tw){const sc=tw.closest('.scroll');if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=tw.offsetLeft-(sc.querySelector('th')?.offsetWidth||0)}const p=$('#coverPrev');if(p)p.innerHTML=coverHTML(ui.coverDate).replace(/^[\s\S]*<body>|<\/body>[\s\S]*$/g,'')}
+function render(){applyTheme();if(ui.workPop&&!(ui.wiz==null&&ui.view==='classes'&&ui.classTab==='work'&&cls(ui.classId)))ui.workPop=false;document.querySelector('.app').classList.toggle('popmode',!!ui.workPop);if(ui.wiz!=null){$('#nav').innerHTML='';$('#main').innerHTML=vWizard();return}nav();const fb=fileBar();const f={today:vToday,week:vWeek,classes:vClasses,rooms:vRooms,tasks:vTasks,cover:vCover,setup:vSetup}[ui.view];$('#main').innerHTML=fb+(S.settings.sample?`<p class="sample">Showing sample classes and lessons so you can try things out. When you're ready, go to Setup and tap Clear sample data — the setup wizard opens so you can enter your own.</p>`:'')+f();fitWeek();const tw=document.querySelector('.wk th.today');if(tw){const sc=tw.closest('.scroll');if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=tw.offsetLeft-(sc.querySelector('th')?.offsetWidth||0)}const p=$('#coverPrev');if(p)p.innerHTML=coverHTML(ui.coverDate).replace(/^[\s\S]*<body>|<\/body>[\s\S]*$/g,'')}
 
 /* ---------- Today ---------- */
 function eventsOn(d){
@@ -585,16 +604,19 @@ async function zipBytes(u8,dir){const S2=dir?CompressionStream:DecompressionStre
 async function packLink(obj){const raw=new TextEncoder().encode(JSON.stringify(obj));if(window.CompressionStream){try{return'w1-'+b32(await zipBytes(raw,true))}catch(e){}}return'w0-'+b32(raw)}
 async function unpackLink(code){const m=/^w([01])-([a-z2-7]+)$/.exec(code);if(!m)throw new Error('bad');let u8=unb32(m[2]);if(m[1]==='1')u8=await zipBytes(u8,false);return JSON.parse(new TextDecoder().decode(u8))}
 function shareBase(){const b=(S.settings.shareBase||'').trim();if(/^https:\/\//i.test(b))return b.split('#')[0];if(!window.claude&&/^https?:/.test(location.href))return location.origin+location.pathname;return''}
-function studentPayload(c,s){const W=workOf(c);return{v:1,n:(s.first+' '+(s.last||'')).trim(),c:c.name,t:S.settings.teacher||'',d:TODAY,i:W.items.map(it=>[it.title,it.due||'',W.done[it.id]&&W.done[it.id][s.id]?1:0])}}
+const noteOf=(W,iid,sid)=>W.notes&&W.notes[iid]&&W.notes[iid][sid]||'';
+function studentPayload(c,s){const W=workOf(c);return{v:1,n:(s.first+' '+(s.last||'')).trim(),c:c.name,t:S.settings.teacher||'',d:TODAY,i:W.items.map(it=>{const r=[it.title,it.due||'',W.done[it.id]&&W.done[it.id][s.id]?1:0],cm=noteOf(W,it.id,s.id);if(cm)r.push(cm);return r})}}
+const BUBBLE='<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3 4.5A2.5 2.5 0 0 1 5.5 2h9A2.5 2.5 0 0 1 17 4.5v6a2.5 2.5 0 0 1-2.5 2.5H9l-4 3.5V13h0.5A2.5 2.5 0 0 1 3 10.5z" fill="var(--bf,none)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 async function studentLink(c,s){const b=shareBase();if(!b)return'';if(liveUrl())return liveLink(c,s);return b+'#'+(await packLink(studentPayload(c,s)))}
 async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}catch(e){modal(`<h2>Copy this</h2><textarea readonly style="min-height:180px" onfocus="this.select()">${esc(t)}</textarea><div class="row" style="margin-top:12px"><button class="pri" id="cpx">Done</button></div>`);$('#cpx').onclick=close}}
 function cWork(c){
   const W=workOf(c),its=[...W.items].sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0),N=c.students.length,base=shareBase();
   const cnt=it=>c.students.filter(s=>W.done[it.id]&&W.done[it.id][s.id]).length;
   const add=`<form class="card" data-form="workitem"><h3>Add a piece of work</h3><div class="row"><input name="title" placeholder="e.g. Cells worksheet, Prac report, Bookwork p.42" required style="flex:2 1 260px"><label class="small" style="margin:0">Due <input type="date" name="due"></label><button class="pri">Add</button></div><p class="small mute" style="margin:8px 0 0">Each piece of work becomes a column you tick as students hand it in.</p></form>`;
-  if(!N)return add+`<p class="mute" style="margin-top:16px">Add students in the Students tab first.</p>`;
-  const grid=its.length?`<div class="scroll wtwrap"><table class="wt"><thead><tr><th class="wn">Student</th>${its.map(it=>`<th><button class="wh" data-act="witem" data-id="${it.id}" title="Edit or remove">${esc(it.title)}</button>${it.due?`<span class="small mute">Due ${fmt(it.due,{day:'numeric',month:'short'})}</span>`:''}<span class="small"><b>${cnt(it)}</b>/${N}</span></th>`).join('')}<th class="num">Done</th><th>Their link</th></tr></thead><tbody>
-    ${c.students.map((s,i)=>{const n=its.filter(it=>W.done[it.id]&&W.done[it.id][s.id]).length;return`<tr><th class="wn" scope="row">${esc(sname(s,i))}</th>${its.map(it=>`<td class="wc"><input type="checkbox" class="check" data-act="wtick" data-i="${it.id}" data-s="${s.id}" ${W.done[it.id]&&W.done[it.id][s.id]?'checked':''} aria-label="${esc(s.first)}: ${esc(it.title)}"></td>`).join('')}<td class="num ${n===its.length?'all':''}">${n}/${its.length}</td><td><button class="sm" data-act="wlink" data-s="${s.id}" ${base?'':'disabled'}>Copy link</button></td></tr>`}).join('')}
+  if(!N){ui.workPop=false;return add+`<p class="mute" style="margin-top:16px">Add students in the Students tab first.</p>`}
+  const pop=!!ui.workPop;
+  const grid=its.length?`<div class="row wtbar"><h3 style="margin:0">${pop?esc(c.name)+' · Work tracker':'Who has handed it in'}</h3><span class="small mute">Tick when handed in. ${BUBBLE.replace('width="17" height="17"','width="14" height="14" style="vertical-align:-2px"')} adds a comment.</span><button class="sm${pop?' pri':''}" data-act="workpop" style="margin-left:auto">${pop?'Close pop-out':'Pop out'}</button></div><div class="scroll wtwrap"><table class="wt"><thead><tr><th class="wn">Student</th>${its.map(it=>`<th><button class="wh" data-act="witem" data-id="${it.id}" title="Edit or remove">${esc(it.title)}</button>${it.due?`<span class="small mute">Due ${fmt(it.due,{day:'numeric',month:'short'})}</span>`:''}<span class="small"><b>${cnt(it)}</b>/${N}</span></th>`).join('')}<th class="num">Done</th><th>Their link</th></tr></thead><tbody>
+    ${c.students.map((s,i)=>{const n=its.filter(it=>W.done[it.id]&&W.done[it.id][s.id]).length;return`<tr><th class="wn" scope="row">${esc(sname(s,i))}</th>${its.map(it=>{const cm=noteOf(W,it.id,s.id);return`<td class="wc"><input type="checkbox" class="check" data-act="wtick" data-i="${it.id}" data-s="${s.id}" ${W.done[it.id]&&W.done[it.id][s.id]?'checked':''} aria-label="${esc(s.first)}: ${esc(it.title)}"><button class="wcm${cm?' has':''}" data-act="wcomment" data-i="${it.id}" data-s="${s.id}" title="${cm?esc(cm):'Add a comment'}" aria-label="${cm?'Comment':'Add a comment'} for ${esc(s.first)}: ${esc(it.title)}">${BUBBLE}</button></td>`}).join('')}<td class="num ${n===its.length?'all':''}">${n}/${its.length}</td><td><button class="sm" data-act="wlink" data-s="${s.id}" ${base?'':'disabled'}>Copy link</button></td></tr>`}).join('')}
     </tbody></table></div>`:'<p class="mute" style="margin:16px 0">No work added yet.</p>';
   const live=!!liveUrl();
   const where=window.claude?`<label for="shb">Your GitHub copy of Daybook (links open there)</label><input id="shb" data-set="shareBase" value="${esc(S.settings.shareBase||'')}" placeholder="https://yourname.github.io/daybook/" style="width:min(100%,460px)">
@@ -611,6 +633,7 @@ function cWork(c){
     ${where}
     <div class="row" style="margin-top:10px"><button class="pri" data-act="wlinks" ${base&&its.length?'':'disabled'}>Copy all ${N} links</button><span class="small mute">Copies a list of names with their links, ready to paste into an email or Teams.</span></div>
     ${window.claude?'<p class="small mute" style="margin-top:12px"><b>Live links</b> (no resending) are set up and run from your GitHub copy of Daybook, so tick work there if you want students\' pages to update on their own.</p>':liveSetup()}</div>`;
+  if(pop)return grid+`<form data-form="workitem" class="row wtadd"><input name="title" placeholder="Add a piece of work" required style="flex:2 1 240px"><label class="small" style="margin:0">Due <input type="date" name="due"></label><button class="sm pri">Add</button></form>`;
   return add+grid+share;
 }
 /* ---------- live student links (Google Sheet + Apps Script, GitHub version) ---------- */
@@ -649,15 +672,18 @@ function liveSetup(){
   ${S.settings.liveOk?'<button class="sm danger" data-act="liveoff">Turn off live links</button>':''}</details>`;
 }
 
-function stuShell(html){const app=document.querySelector('.app');app.classList.add('stuapp');app.innerHTML=`<main class="stu">${html}<p class="small mute" style="margin-top:28px">This page only shows your own work and can't be edited. If something looks wrong, talk to your teacher.</p></main>`}
+function stuShell(html){const app=document.querySelector('.app');app.classList.add('stuapp');document.documentElement.style.background='#eef5fb';if(!html.startsWith('<header'))html=`<div class="stuhead" style="display:block">${html}</div>`;app.innerHTML=`<main class="stu">${html}<p class="stufoot">This page only shows your own work and can't be edited. If something looks wrong, talk to your teacher.</p></main>`}
 function stuRender(P,live,updated){
   const done=P.i.filter(x=>x[2]).length,tot=P.i.length,pc=tot?Math.round(done/tot*100):0,who=P.n||'Your work';
   document.title=`${who} — ${P.c}`;
   const when=updated?new Date(updated):null,whenTxt=when&&!isNaN(when)?when.toLocaleString('en-AU',{hour:'numeric',minute:'2-digit',day:'numeric',month:'short'}):fmt(P.d,{day:'numeric',month:'long',year:'numeric'});
-  stuShell(`<div class="brand" style="padding:0 0 18px"><i></i>Daybook</div>
-     <h1>${esc(who)}</h1><p class="mute" style="margin:0 0 18px">${esc(P.c)}${P.t?' · '+esc(P.t):''} · Updated ${esc(whenTxt)}${live?' <button class="sm" data-act="sturefresh" style="margin-left:6px">Refresh</button>':''}</p>
-     <div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:22px">${done} of ${tot} done</b><span class="mute">${pc}%</span></div><div class="bar" style="height:14px;margin-top:10px"><i style="width:${pc}%"></i></div></div>
-     <ul class="stulist">${P.i.map(([t,due,ok])=>`<li class="${ok?'ok':''}"><span class="mk" aria-hidden="true">${ok?'✓':''}</span><span class="tt">${esc(t)}${due?`<span class="small mute">Due ${esc(fmt(due,{weekday:'short',day:'numeric',month:'short'}))}</span>`:''}</span><span class="st">${ok?'Done':'Not yet'}</span></li>`).join('')||'<li class="mute">No work listed yet.</li>'}</ul>`);
+  const today=new Date().toLocaleDateString('en-CA'),C=2*Math.PI*52;
+  const items=P.i.map(([t,due,ok,cm])=>{const late=!ok&&due&&due<today,st=ok?'Done':late?'Overdue':'Not yet';
+    return`<li class="${ok?'ok':late?'late':''}"><span class="mk" aria-hidden="true">${ok?'✓':''}</span><span class="tt">${esc(t)}</span><span class="sub"><span class="pill">${st}</span>${due?`<span>Due ${esc(fmt(due,{weekday:'short',day:'numeric',month:'short'}))}</span>`:''}</span>${cm?`<p class="tnote"><b>Teacher comment</b>${esc(cm)}</p>`:''}</li>`}).join('');
+  stuShell(`<header class="stuhead"><div><div class="brand"><i></i>Daybook</div><h1>${esc(who)}</h1>
+     <p class="meta">${esc(P.c)}${P.t?' · '+esc(P.t):''} · Updated ${esc(whenTxt)}${live?' <button class="sm" data-act="sturefresh" style="margin-left:6px">Refresh</button>':''}</p></div>
+     <div class="ring" role="img" aria-label="${done} of ${tot} done"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e3edf5" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#14895b" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*pc/100).toFixed(1)} ${C.toFixed(1)}"/></svg><div><b>${done}/${tot}</b><span>done</span></div></div></header>
+     <ul class="stugrid">${items||'<li class="stuempty">No work listed yet.</li>'}</ul>`);
 }
 async function showStudent(code){
   if(code.startsWith('l~')){
@@ -790,6 +816,7 @@ function vClasses(){
   const tabs=[['lessons','Lessons'],['work','Work tracker'],['students','Students'],['seating','Seating plan'],['notes','Class notes']];
   if(!tabs.some(t=>t[0]===ui.classTab))ui.classTab='lessons';
   const f={lessons:cLessons,work:cWork,students:cStudents,seating:cSeating,notes:cNotes}[ui.classTab];
+  if(ui.workPop&&ui.classTab==='work')return cWork(c);
   return `<div class="top"><button class="sm" data-act="openclass" data-id="">← All classes</button><h1 style="color:${esc(c.colour)}">${esc(c.name)}</h1><span class="tag">${esc(c.room)}</span></div>
   <div class="tabs">${tabs.map(([k,l])=>`<button class="${ui.classTab===k?'on':''}" data-act="ctab" data-t="${k}">${l}</button>`).join('')}</div>${f(c)}`;
 }
@@ -1113,6 +1140,7 @@ function finishWizard(){S.settings.setupDone=true;ui.wiz=null;save();if(ui.wizEd
 function modal(html){$('#modal').innerHTML=html;$('#ov').classList.add('on');setTimeout(()=>$('#modal').querySelector('input,textarea,button')?.focus(),30)}
 function close(){$('#ov').classList.remove('on')}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.workPop&&!$('#ov').classList.contains('on')){ui.workPop=false;render()}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.matches('[data-act="edit"],[data-act="seat"],[data-act="slotedit"],[data-act="dayslot"]'))e.target.click()});
 function confirmBox(msg,yes,fn,extra=''){modal(`<h2>${msg}</h2>${extra}<div class="row" style="margin-top:16px"><button class="pri" id="cy">${yes}</button><button id="cn">Cancel</button></div>`);$('#cy').onclick=()=>{fn();close()};$('#cn').onclick=close}
 function editLesson(k){
@@ -1258,13 +1286,32 @@ function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('daybook',1
 async function idbGet(k){try{const d=await idb();return await new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}catch(e){return null}}
 async function idbSet(k,v){try{const d=await idb();await new Promise(res=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=res})}catch(e){}}
 const localStamp=()=>{try{return+localStorage.getItem('daybook-saved-at')||0}catch(e){return 0}};
-async function writeFile(){
-  if(!fileH||fileState!=='on')return;clearTimeout(fileT);
+/* Two computers can share one file (e.g. in OneDrive). Before each save Daybook checks the file is still the
+   version it last saved or loaded; if another computer saved since, it stops and asks instead of saving over it. */
+let filePending=false,fileCheckAt=0;
+async function writeFile(force){
+  if(!fileH||fileState!=='on')return;clearTimeout(fileT);filePending=false;
+  if(force!==true){try{const o=await readFileData(fileH),st=o&&o.daybookSavedAt||0;if(st&&st!==localStamp()){fileConflict(o);return}}catch(e){}}
   try{const now=Date.now(),w=await fileH.createWritable();await w.write(JSON.stringify({...S,daybookSavedAt:now}));await w.close();
     fileAt=now;try{localStorage.setItem('daybook-saved-at',String(now))}catch(e){}status('Saved to '+fileH.name)}
   catch(e){fileState='needs';status('Auto-save paused');if(ui.wiz==null)render()}
 }
-function queueFile(){if(fileH&&fileState==='on'){clearTimeout(fileT);fileT=setTimeout(writeFile,1200)}}
+function queueFile(){if(fileH&&fileState==='on'){clearTimeout(fileT);filePending=true;fileT=setTimeout(writeFile,1200)}}
+function takeFileData(o){applyData(o);ui.wiz=null;try{localStorage.setItem(LS,JSON.stringify(S));localStorage.setItem('daybook-saved-at',String(o.daybookSavedAt||0))}catch(e){}}
+function fileConflict(o){
+  fileState='conflict';status('Auto-save paused');if(ui.wiz==null)render();
+  const when=o.daybookSavedAt?new Date(o.daybookSavedAt).toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+  modal(`<h2>Changed on another computer</h2><p><b>${esc(fileH.name)}</b> was saved from somewhere else${when?' ('+esc(when)+')':''} since this computer last loaded it. Daybook hasn't saved over it, so nothing is lost yet.</p>
+   <div class="row" style="margin-top:14px"><button class="pri" id="fcL">Load the newer changes</button><button id="fcK">Keep this computer's version</button></div>
+   <p class="small mute" style="margin-top:12px"><b>Load the newer changes</b> brings in the planner from the other computer; anything changed here since then is dropped. <b>Keep this computer's version</b> saves this planner over the file; the other computer's changes are dropped.</p>`);
+  $('#fcL').onclick=()=>{takeFileData(o);fileState='on';close();render();status('Auto-saving to '+fileH.name);toast('Loaded the newer changes')};
+  $('#fcK').onclick=async()=>{fileState='on';close();await writeFile(true);render();toast('Saved this computer’s version')};
+}
+async function checkFileOnReturn(){
+  if(!fileH||fileState!=='on'||filePending||document.hidden||Date.now()-fileCheckAt<3000||$('#ov').classList.contains('on'))return;fileCheckAt=Date.now();
+  try{const o=await readFileData(fileH),st=o&&o.daybookSavedAt||0;if(st&&st>localStamp()){takeFileData(o);render();status('Auto-saving to '+fileH.name);toast('Loaded newer changes from your other computer')}}catch(e){}
+}
+document.addEventListener('visibilitychange',checkFileOnReturn);addEventListener('focus',checkFileOnReturn);
 function applyData(o){KEYS.forEach(k=>{if(o[k]!==undefined)S[k]=o[k]});if(!o.rooms)delete S.rooms;migrateRooms();fixRooms();KEYS.forEach(k=>{if(S[k]===undefined)S[k]=k==='timetable'||k==='lessons'||k==='seating'||k==='notes'||k==='work'||k==='bells'||k==='days'?{}:[]});syncTerm()}
 async function readFileData(h){const t=await(await h.getFile()).text();if(!t.trim())return null;const o=JSON.parse(t);if(!o.settings||!o.classes)throw new Error('notdaybook');return o}
 async function loadNewerFromFile(){
@@ -1273,18 +1320,19 @@ async function loadNewerFromFile(){
 async function useFile(h,{load}){
   fileH=h;await idbSet('fileH',h);fileState='on';
   if(load){const o=await readFileData(h);if(o){applyData(o);ui.wiz=null;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}}
-  await writeFile();render();
+  await writeFile(true);render();
 }
 async function initFile(){
   if(!FS_OK)return;const h=await idbGet('fileH');if(!h)return;fileH=h;
   let perm='prompt';try{perm=await h.queryPermission({mode:'readwrite'})}catch(e){}
   if(perm==='granted'){fileState='on';await loadNewerFromFile();status('Auto-saving to '+h.name)}else{fileState='needs';status('Auto-save paused');if(ui.wiz==null)render()}
 }
-function fileBar(){return FS_OK&&fileH&&fileState==='needs'&&ui.wiz==null?`<div class="fbar"><span>Daybook saves to <b>${esc(fileH.name)}</b>, but your browser needs your OK again after a restart.</span><button class="sm pri" data-act="filereconnect">Reconnect file</button></div>`:''}
+function fileBar(){if(FS_OK&&fileH&&fileState==='conflict'&&ui.wiz==null)return`<div class="fbar"><span><b>${esc(fileH.name)}</b> was changed on another computer, so auto-saving is paused.</span><button class="sm pri" data-act="fileresolve">Sort it out</button></div>`;return FS_OK&&fileH&&fileState==='needs'&&ui.wiz==null?`<div class="fbar"><span>Daybook saves to <b>${esc(fileH.name)}</b>, but your browser needs your OK again after a restart.</span><button class="sm pri" data-act="filereconnect">Reconnect file</button></div>`:''}
 function fileCard(){
   if(window.claude)return'';
   if(!FS_OK)return`<div class="filebox"><h3>Protect against cleared browser data</h3><p class="small">Saving to a file works in Chrome or Edge on a computer. On this device, download a backup regularly. On an iPhone or iPad, add Daybook to your Home Screen: its data is then kept separate from Safari's.</p></div>`;
   if(fileH&&fileState==='on')return`<div class="filebox on"><h3>Auto-saving to a file <span class="tag y">On</span></h3><p class="small">Every change is saved to <b>${esc(fileH.name)}</b>${fileAt?', last at '+new Date(fileAt).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}):''}. If your browser data is ever cleared, open Daybook and choose <b>Open my Daybook file</b>, or <b>Load a Daybook file</b> here in Setup.</p><div class="row"><button class="sm" data-act="fileinto">Save into a different file</button><button class="sm" data-act="fileoff">Stop auto-saving</button></div></div>`;
+  if(fileH&&fileState==='conflict')return`<div class="filebox"><h3>Auto-saving to a file <span class="tag">Paused</span></h3><p class="small"><b>${esc(fileH.name)}</b> was changed on another computer. Choose which version to keep.</p><div class="row"><button class="sm pri" data-act="fileresolve">Sort it out</button><button class="sm" data-act="fileoff">Stop auto-saving</button></div></div>`;
   if(fileH&&fileState==='needs')return`<div class="filebox"><h3>Auto-saving to a file <span class="tag">Paused</span></h3><p class="small">Your browser needs your OK to keep saving to <b>${esc(fileH.name)}</b>.</p><div class="row"><button class="sm pri" data-act="filereconnect">Reconnect file</button><button class="sm" data-act="fileoff">Stop auto-saving</button></div></div>`;
   return`<div class="filebox"><h3>Protect against cleared browser data</h3><p class="small">Clearing cookies and site data wipes anything kept only in the browser. Save to a file instead: Daybook writes every change to it automatically. Put it in your <b>OneDrive</b> folder and it's backed up and reachable from your other computers too.</p>
    <div class="row"><button class="sm pri" data-act="fileon">Start a new save file</button><button class="sm" data-act="fileinto">Keep saving into an existing file</button><button class="sm" data-act="fileopen">Load a Daybook file</button></div>
@@ -1339,6 +1387,7 @@ document.addEventListener('click',e=>{
     fileon:async()=>{try{const h=await window.showSaveFilePicker({suggestedName:'daybook-data.json',types:FILE_TYPES});await useFile(h,{load:false});toast('Auto-saving to '+h.name)}catch(e){if(e&&e.name!=='AbortError')toast('Couldn’t use that file. Try another folder.')}},
     fileopen:async()=>{try{const[h]=await window.showOpenFilePicker({types:FILE_TYPES});const ok=await h.requestPermission({mode:'readwrite'});if(ok!=='granted'){toast('Daybook needs permission to save to that file');return}const o=await readFileData(h);if(!o){toast('That file is empty');return}await useFile(h,{load:true});location.hash='today';toast('Opened '+h.name+' — auto-saving is on')}catch(e){if(e&&e.name==='AbortError')return;toast(e&&e.message==='notdaybook'?'That file isn’t Daybook data':'Couldn’t open that file')}},
     filereconnect:async()=>{if(!fileH)return;try{const ok=await fileH.requestPermission({mode:'readwrite'});if(ok==='granted'){fileState='on';await loadNewerFromFile();await writeFile();render();toast('Reconnected — auto-saving again')}}catch(e){toast('Couldn’t reconnect. Choose the file again in Setup.')}},
+    fileresolve:()=>{if(!fileH)return;fileState='on';writeFile()},
     fileoff:()=>confirmBox('Stop auto-saving to a file?','Stop',async()=>{fileH=null;fileState='off';await idbSet('fileH',null);render()},'<p>The file stays where it is. Daybook keeps saving in this browser only.</p>'),
     sturefresh:()=>location.reload(),
     wtick:()=>{const W=workOf(cls(ui.classId)),i=el.dataset.i,sid=el.dataset.s;W.done[i]=W.done[i]||{};if(el.checked)W.done[i][sid]=1;else delete W.done[i][sid];save();keep();scheduleLive(cls(ui.classId))},
@@ -1354,6 +1403,16 @@ document.addEventListener('click',e=>{
         if(j&&j.ok){ui.liveMsg='';S.settings.liveOk=true;save();render();toast('Connected — links are now live');for(const c of S.classes){if(workOf(c).items.length)await pushLive(c)}}
         else say(j&&j.err==='key'?'The sheet answered but didn’t accept the key. Copy the script again, paste it over the old one, then Deploy → Manage deployments → Edit → New version.':'The sheet answered with an error. Check the whole script was pasted in.')}
       catch(e){say('Couldn’t reach it. Check the URL ends in /exec and that “Who has access” is set to Anyone.')}},
+    wcomment:()=>{const c=cls(ui.classId),W=workOf(c),it=W.items.find(x=>x.id===el.dataset.i),st=c&&c.students.find(x=>x.id===el.dataset.s);if(!it||!st)return;
+      const cur=noteOf(W,it.id,st.id);
+      modal(`<h2>Comment for ${esc((st.first+' '+(st.last||'')).trim())}</h2><p class="mute" style="margin-top:0">${esc(it.title)}</p>
+       <label for="wcmt">Your comment</label><textarea id="wcmt" maxlength="400" placeholder="e.g. Great graph. Add units to your table headings." style="min-height:110px">${esc(cur)}</textarea>
+       <p class="small mute" style="margin:6px 0 0">${esc(st.first)} sees this on their page, under this piece of work${liveUrl()?'':' (after you copy and resend their link)'}.</p>
+       <div class="row" style="margin-top:16px"><button class="pri" id="wcy">Save</button><button id="wcn">Cancel</button>${cur?'<button class="danger" id="wcd" style="margin-left:auto">Remove comment</button>':''}</div>`);
+      const put=v=>{W.notes=W.notes||{};W.notes[it.id]=W.notes[it.id]||{};if(v)W.notes[it.id][st.id]=v;else{delete W.notes[it.id][st.id];if(!Object.keys(W.notes[it.id]).length)delete W.notes[it.id]}save();close();render();scheduleLive(c)};
+      $('#wcy').onclick=()=>put($('#wcmt').value.trim().slice(0,400));$('#wcn').onclick=close;if($('#wcd'))$('#wcd').onclick=()=>put('');
+      $('#wcmt').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('#wcy').click()}},
+    workpop:()=>{ui.workPop=!ui.workPop;render();scrollTo(0,0)},
     witem:()=>{const c=cls(ui.classId),W=workOf(c),it=W.items.find(x=>x.id===id);if(!it)return;
       modal(`<h2>Edit work</h2><label for="wit">Title</label><input id="wit" value="${esc(it.title)}" style="width:100%"><label for="wid">Due</label><input type="date" id="wid" value="${esc(it.due||'')}">
        <div class="row" style="margin-top:14px"><button class="sm" id="wall">Tick everyone</button><button class="sm" id="wnone">Untick everyone</button></div>
@@ -1362,7 +1421,7 @@ document.addEventListener('click',e=>{
       $('#wsave').onclick=()=>{it.title=$('#wit').value.trim()||it.title;it.due=$('#wid').value;save();close();render();scheduleLive(c)};
       $('#wall').onclick=()=>{W.done[it.id]=Object.fromEntries(c.students.map(s=>[s.id,1]));save();close();render();scheduleLive(c)};
       $('#wnone').onclick=()=>{W.done[it.id]={};save();close();render();scheduleLive(c)};
-      $('#wdel').onclick=()=>{const snap=JSON.stringify(W);W.items=W.items.filter(x=>x.id!==it.id);delete W.done[it.id];save();close();render();scheduleLive(c);toast('Removed '+it.title,()=>{S.work[c.id]=JSON.parse(snap);scheduleLive(c)})}},
+      $('#wdel').onclick=()=>{const snap=JSON.stringify(W);W.items=W.items.filter(x=>x.id!==it.id);delete W.done[it.id];if(W.notes)delete W.notes[it.id];save();close();render();scheduleLive(c);toast('Removed '+it.title,()=>{S.work[c.id]=JSON.parse(snap);scheduleLive(c)})}},
     ttphoto:()=>{close();$('#ttFile').click()},
     perday:()=>{ui.perDay=+el.dataset.d;render()},
     perdayoff:()=>{const p=S.periods[+el.dataset.i],d=ui.perDay||1;p.times=p.times||{};p.times[d]={...ptimes(p,d),off:true};delete p.times[d].custom;

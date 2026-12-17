@@ -34,6 +34,8 @@ In Chrome or Edge on a computer, go to **Setup → Your data**. Daybook then sav
 
 When you use **Restore from backup**, Daybook asks whether to keep auto-saving into that backup file.
 
+**Two computers, one file:** you can point a home and a school computer at the same file in OneDrive. When you come back to Daybook, it loads anything newer from the other computer. If the file was changed elsewhere before this computer saves, Daybook won't save over it: it asks whether to load the newer changes or keep this computer's version. It can't merge edits made on both computers at the same time.
+
 If your browser data ever gets cleared, open Daybook and choose **Open my Daybook file**. After restarting the browser, Daybook may ask you to tap **Reconnect file** once.
 
 If you use the same file on two computers through OneDrive, use one at a time: Daybook loads the newer copy when it opens.
