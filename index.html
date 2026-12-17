@@ -361,7 +361,10 @@ function save(){
 /* ---------- school calendar ----------
    NSW public schools, Eastern division. Student first/last days and school development days (SDD)
    from education.nsw.gov.au/schooling/calendars/2026 and /2027. Week 1 is the week the term's first SDD falls in,
-   matching the department's planners. Public holidays listed are the ones that land on a school day. */
+   matching the department's planners. Public holidays listed are the ones that land on a school day.
+   2028–2030: term dates from education.nsw.gov.au/schooling/calendars/future-and-past-nsw-term-and-vacation-dates.
+   Those dates include staff days; the department hasn't announced their school development days yet, so sdd is empty
+   (each term starts on its first staff day) until it does. */
 const NSW_RAW=[
   [2026,1,['2026-01-27','2026-01-28','2026-01-29','2026-01-30'],'2026-02-02','2026-04-02'],
   [2026,2,['2026-04-20','2026-04-21'],'2026-04-22','2026-07-03'],
@@ -370,8 +373,16 @@ const NSW_RAW=[
   [2027,1,['2027-01-28','2027-01-29','2027-02-01','2027-02-02'],'2027-02-03','2027-04-09'],
   [2027,2,['2027-04-27','2027-04-28'],'2027-04-29','2027-07-02'],
   [2027,3,['2027-07-19'],'2027-07-20','2027-09-24'],
-  [2027,4,['2027-12-20'],'2027-10-11','2027-12-17']];
-const NSW_HOL={'2026-06-08':"King's Birthday public holiday",'2027-03-26':'Good Friday','2027-03-29':'Easter Monday','2027-06-14':"King's Birthday public holiday"};
+  [2027,4,['2027-12-20'],'2027-10-11','2027-12-17'],
+  [2028,1,[],'2028-01-31','2028-04-07'],[2028,2,[],'2028-04-24','2028-07-07'],[2028,3,[],'2028-07-24','2028-09-29'],[2028,4,[],'2028-10-16','2028-12-21'],
+  [2029,1,[],'2029-01-29','2029-04-13'],[2029,2,[],'2029-04-30','2029-07-06'],[2029,3,[],'2029-07-23','2029-09-28'],[2029,4,[],'2029-10-15','2029-12-20'],
+  [2030,1,[],'2030-01-31','2030-04-12'],[2030,2,[],'2030-04-29','2030-07-05'],[2030,3,[],'2030-07-22','2030-09-27'],[2030,4,[],'2030-10-14','2030-12-19']];
+const NSW_NO_SDD=y=>y>=2028;
+/* Setup shows one year at a time: this year (or next year once this year's terms are over) unless another is picked. */
+function calYears(){const yr=+TODAY.slice(0,4);return[...new Set(NSW_TERMS.map(T=>T.y))].filter(y=>y>=yr||NSW_TERMS.some(T=>T.y===y&&T.end>=TODAY))}
+function calYear(){const ys=calYears();if(ui.calYear&&ys.includes(ui.calYear))return ui.calYear;const cur=NSW_TERMS.find(T=>T.end>=TODAY);return cur?cur.y:ys[ys.length-1]}
+const NSW_HOL={'2026-06-08':"King's Birthday public holiday",'2027-03-26':'Good Friday','2027-03-29':'Easter Monday','2027-06-14':"King's Birthday public holiday",
+  '2028-04-25':'Anzac Day','2028-06-12':"King's Birthday public holiday",'2029-03-30':'Good Friday','2029-04-02':'Easter Monday','2029-06-11':"King's Birthday public holiday",'2030-06-10':"King's Birthday public holiday"};
 const NSW_TERMS=NSW_RAW.map(([y,t,sdd,start,end])=>{const first=[...sdd.filter(x=>x<start),start].sort()[0];return{y,t,sdd,start,end,wk1:monday(first)}});
 const NSW_SDD=Object.fromEntries(NSW_TERMS.flatMap(T=>T.sdd.map(d=>[d,'School development day'])));
 const nsw=()=>S.settings.calendar==='nsw';
@@ -581,7 +592,7 @@ function vToday(){
     ${L?`<h3>${esc(L.title||'Untitled lesson')}</h3><div class="plan">${esc(L.plan)}</div>${L.homework?`<p class="small"><b>Homework:</b> ${esc(L.homework)}</p>`:''}${resHTML(L.resources)}`:`<p class="free">Nothing planned yet.</p>`}
     <div class="row" style="margin-top:8px"><button class="sm" data-act="edit" data-k="${s.key}">${L?'Open plan':'Plan lesson'}</button>${L?`<button class="sm" data-act="taught" data-k="${s.key}">${L.taught?'Mark not taught':'Mark taught'}</button>`:''}</div></div>`:(isAct(s.classId)?`<p class="free">${actChip(s.classId)}${s.ov?' <span class="tag">This day only</span>':''}</p>`:`<p class="free">Free period${s.ov?' <span class="tag">This day only</span>':''}</p>`)}</div></li>`}).join('')}</ul>`;
   const ev=eventsOn(d);
-  return `<div class="top"><h1>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}</h1>
+  return `<div class="top"><h1>${fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h1>
   <div class="row">${dayLabel(d)?`<span class="tag y">${esc(dayLabel(d))}</span>`:''}<button class="sm" data-act="day" data-n="-1" aria-label="Previous day">←</button><button class="sm" data-act="day" data-n="0">Today</button><button class="sm" data-act="day" data-n="1" aria-label="Next day">→</button>
   <input type="date" value="${d}" data-act="pickday" aria-label="Go to date">${sl.length?`<button class="sm danger" data-act="disrupt">Day disrupted</button>`:''}</div></div>
   <div class="grid2"><div>${body}</div><aside class="side">
@@ -786,7 +797,8 @@ function inTermWeek(m){return[0,1,2,3,4].some(i=>inTerm(addD(m,i)))}
 function vWeek(){
   const m=ui.week,days=[0,1,2,3,4].map(i=>addD(m,i));
   const wn=weekName(m),ab=+S.settings.cycle===2&&S.settings.mode==='week'&&inTermWeek(m)?'Week '+weekLetter(m):'';
-  const sub=[wn?`${fmt(m,{day:'numeric',month:'short'})} – ${fmt(addD(m,4),{day:'numeric',month:'short'})}`:'',ab].filter(Boolean).join(' · ');
+  const f5=addD(m,4),sameY=m.slice(0,4)===f5.slice(0,4);
+  const sub=[`${fmt(m,sameY?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'numeric'})} – ${fmt(f5,{day:'numeric',month:'short',year:'numeric'})}`,ab].filter(Boolean).join(' · ');
   const head=d=>`<div class="dh"><span class="dn">${parse(d).getDate()}</span><span class="dw">${DN[dow(d)]}${S.settings.mode==='days'&&slotsFor(d).length?`<br><span style="font-weight:400">Day ${cycleDay(d)}</span>`:''}</span></div>${eventsOn(d).map(e=>`<div class="ev">${esc(e.t)}</div>`).join('')}${S.notes[d]?`<div class="ev notehint">Note: ${esc(S.notes[d].split('\n')[0].slice(0,40))}</div>`:''}`;
   const cols=days.map(d=>{const sl=slotsFor(d),cl=closureAt(d);
     const c={head:head(d),date:d,thCls:d===TODAY?'today':'',thAttr:d===TODAY?'aria-current="date"':''};
@@ -1004,13 +1016,16 @@ function secTheme(){
 function abTermTable(){
   const st=S.settings,def=(st.abMode||(nsw()?'odd':'anchor'))==='even'?'B':'A',yr=+TODAY.slice(0,4);
   const ts=nsw()?NSW_TERMS.filter(T=>T.y>=yr||T.end>=TODAY):[{y:0,t:0,start:st.termStart,end:st.termEnd}];
-  return`<div class="small" style="margin-top:10px"><b>Week 1 of each term is</b><div class="termlist abt">${ts.map(T=>{const k=termKey(T),v=(st.abTerm||{})[k]||def;return`<span>${T.t?`Term ${T.t} ${T.y}`:'This term'} <span class="mute">(${fmt(T.start,{day:'numeric',month:'short'})})</span></span><select data-abterm="${esc(k)}" aria-label="Week 1 of ${T.t?`Term ${T.t} ${T.y}`:'this term'}"><option value="A" ${v==='A'?'selected':''}>Week A</option><option value="B" ${v==='B'?'selected':''}>Week B</option></select>`}).join('')}</div>
+  const row=T=>{const k=termKey(T),v=(st.abTerm||{})[k]||def;return`<span>${T.t?`Term ${T.t}`:'This term'} <span class="mute">(${fmt(T.start,{day:'numeric',month:'short'})})</span></span><select data-abterm="${esc(k)}" aria-label="Week 1 of ${T.t?`Term ${T.t} ${T.y}`:'this term'}"><option value="A" ${v==='A'?'selected':''}>Week A</option><option value="B" ${v==='B'?'selected':''}>Week B</option></select>`};
+  const shown=nsw()?ts.filter(T=>T.y===calYear()):ts;
+  return`<div class="small" style="margin-top:10px"><b>Week 1 of each term${nsw()?' in '+calYear():''} is</b><div class="termlist abt">${shown.map(row).join('')}</div>
    <p class="mute" style="margin:4px 0 0">Change a term if your school starts it on Week B, e.g. Term 1 starting on A and Term 2 on B.</p></div>`;
 }
 function calendarSetup(){
   const st=S.settings,yrs=[...new Set(NSW_TERMS.map(T=>T.y))];
   return `<label>School calendar</label><select data-set="calendar"><option value="nsw" ${nsw()?'selected':''}>NSW public schools — fills in automatically</option><option value="custom" ${nsw()?'':'selected'}>Enter my own term dates</option></select>
-  ${nsw()?`<div class="small" style="margin-top:10px">${yrs.map(y=>`<b>${y}</b><div class="termlist">${NSW_TERMS.filter(T=>T.y===y).map(T=>`<span>Term ${T.t}</span><span>${fmt(T.start,{day:'numeric',month:'short'})} – ${fmt(T.end,{day:'numeric',month:'short'})}</span>`).join('')}</div>`).join('')}
+  ${nsw()?`<div class="small" style="margin-top:10px"><label for="calyr" style="margin-top:0">Year</label><select id="calyr" data-calyear="1">${calYears().map(y=>`<option value="${y}" ${y===calYear()?'selected':''}>${y}</option>`).join('')}</select>
+   <div style="margin-top:8px"><b>${calYear()} term dates</b>${NSW_NO_SDD(calYear())?' <span class="mute">· school development days not announced yet</span>':''}<div class="termlist">${NSW_TERMS.filter(T=>T.y===calYear()).map(T=>`<span>Term ${T.t}</span><span>${fmt(T.start,{day:'numeric',month:'short'})} – ${fmt(T.end,{day:'numeric',month:'short'})}</span>`).join('')}</div></div>
    <p class="mute" style="margin:6px 0 0">Students' first and last days, Eastern division. School development days and public holidays in term are closed automatically, and weeks are numbered as on the department's planners. Western division and border schools differ, so choose "Enter my own" if that's you.${TODAY>NSW_TERMS[NSW_TERMS.length-1].end?' <b>These built-in dates have run out: choose "Enter my own".</b>':''}</p></div>`
   :`<div class="row"><div><label>Term starts</label><input type="date" data-set="termStart" value="${st.termStart}"></div><div><label>Term ends</label><input type="date" data-set="termEnd" value="${st.termEnd}"></div></div>`}`;
 }
@@ -1539,6 +1554,7 @@ function later(el){
 document.addEventListener('change',e=>{
   const el=e.target,a=el.dataset.act;
   if(el.dataset.set){const k=el.dataset.set;S.settings[k]=k==='cycleDays'?Math.max(2,Math.min(19,+el.value||10)):el.value;if(k==='liveUrl'){S.settings.liveOk=false;ui.liveMsg=''}if(k==='calendar'){if(el.value==='nsw'){syncTerm();if(!S.settings.abMode)S.settings.abMode='odd'}else if(!S.settings.abMode)S.settings.abMode='anchor'}save();later(el);return}
+  if(el.dataset.calyear){ui.calYear=+el.value;keep();return}
   if(el.dataset.abterm){S.settings.abTerm=S.settings.abTerm||{};S.settings.abTerm[el.dataset.abterm]=el.value;save();keep();return}
   if(el.dataset.roll){const c=S.classes[+el.dataset.roll],old=c.students;c.students=el.value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[nm,g]=l.split(',');const parts=nm.trim().split(/\s+/);const first=parts.shift()||'',last=parts.join(' ');const ex=old.find(s=>s.first===first&&s.last===last);return{id:ex?ex.id:uid(),first,last,group:(g||'').trim()}});save();later(el);return}
   if(el.dataset.bell){const d=ui.perDay||1,b=bellsOn(d).find(x=>x.id===el.dataset.bell);if(b){b[el.dataset.f]=el.value;save();later(el)}return}
