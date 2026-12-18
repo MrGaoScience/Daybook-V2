@@ -138,7 +138,10 @@ td.off{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line)
 .dg{width:100%;table-layout:fixed;border-collapse:collapse}.dg th,.dg td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;font-size:14px}
 .dg thead th{background:var(--panel)}.dg th.rl{width:128px;background:var(--panel);font-weight:700;font-size:13px;text-align:left}.dg th.rl small{display:block;font-weight:400;color:var(--mute)}
 .dg tr.thin th.rl,.dg tr.thin td{padding-top:3px;padding-bottom:3px}.dg td.brkc{background:color-mix(in srgb,var(--panel) 70%,var(--line));color:var(--mute)}
-.dg td.gap{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px)}.dg td.closedcol{background:var(--panel);text-align:center;vertical-align:middle;color:var(--mute);font-weight:700}
+.dg td.gap{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px)}.dg td.closedcol{background:repeating-linear-gradient(135deg,var(--panel) 0 10px,color-mix(in srgb,var(--line) 45%,var(--panel)) 10px 11px);text-align:center;vertical-align:middle;color:var(--mute);font-weight:700;font-size:15px;padding:14px 10px;line-height:1.35}
+.dg td.closedcol span{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-width:100%}
+.dg td.closedcol.hol span,.dg td.closedcol.sdd span{color:var(--ink)}.dg td.closedcol.sdd span{border-color:var(--acc)}
+.dg.alloff td.closedcol{height:440px}
 .dg .ul{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px}.dg .ul .mute{font-weight:400}.dg .ul .tr{font-weight:600;color:var(--ink);opacity:.7;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dg.wk td{height:auto;width:auto}.dg.wk td,.dg.wk tbody th{height:var(--rowh,78px)}.dg.wk tr.thin td,.dg.wk tr.thin th{height:28px;padding-top:4px;padding-bottom:4px}.dg.wk tr.thin th.rl small{display:inline;margin-left:5px}.dg.wk tr.thin th.rl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}.dg.wk tr.thin th.rl small{font-size:12px;margin-left:3px}
 .dg.wk.compact tr.thin td,.dg.wk.compact tr.thin th{height:18px;padding-top:1px;padding-bottom:1px;font-size:12px}.dg.wk.compact tr.thin th.rl small{display:inline;margin-left:4px}.dg.wk.compact td .ev{display:none}.dg.wk.compact .lt,.dg.wk.compact .cn,.dg.wk.compact .ul{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dg.wk.compact td{padding-top:3px;padding-bottom:3px}.dg.wk.compact .dn{width:30px;height:30px;font-size:17px}.dg.wk.compact thead th{padding-top:4px;padding-bottom:4px}.dg th.rl .rlt{font-weight:400;color:var(--mute)}.dg.wk td.free{cursor:default}.dg.wk td.slot{cursor:pointer}.dg.wk.tight td .cn,.dg.wk.tight td .lt{display:inline}.dg.wk.tight td .lt::before{content:' · '}.dg.wk.tight td:not(.brkc):not(.slot){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0}.dg.wk.tight th.rl small{display:inline;margin-left:4px}.dg.wk.tight th.rl{white-space:nowrap}.dg.wk.tight th.rl,.dg.wk.tight td{padding-top:2px;padding-bottom:2px}.dg.wk.tight thead th{padding-top:2px;padding-bottom:2px}.dg.wk.tight td .ul{display:inline;margin-right:6px}
@@ -199,6 +202,9 @@ td.off{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line)
 .ov.on{display:flex}.modal{background:var(--bg);border-radius:16px;max-width:680px;width:100%;padding:22px;border:1px solid var(--line)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:700;display:none;z-index:10;align-items:center;gap:12px}
 .toast.on{display:flex}.toast button{min-height:32px;background:var(--acc);color:var(--accink);border:0}
+.covergrid{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}@media(max-width:900px){.covergrid{grid-template-columns:1fr}}
+.covopts h3{font-size:16px;margin:16px 0 6px}.covopts .chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 7px;font-weight:400;cursor:pointer}.covopts .chk input{margin-top:2px;flex:none}.covopts input[type=radio]{width:20px;height:20px;min-height:0;min-width:0;padding:0;margin:1px 0 0;accent-color:var(--rail)}
+.covprev{width:100%;height:1100px;border:1px solid var(--line);border-radius:6px;background:#fff;display:block}
 .sheet{background:#fff;color:#111;padding:28px;border-radius:6px;border:1px solid var(--line)}
 .sample{font-size:13px;color:var(--mute)}
 .note{min-height:150px;background:light-dark(#fffbea,#211f15);border-color:light-dark(#efe2a8,#3b3620);line-height:1.5}
@@ -391,6 +397,20 @@ const termKey=T=>T.t?T.y+'-'+T.t:'c-'+T.start;
 function termWeek(d){for(const T of terms()){if(d>=T.wk1&&d<=T.end)return{t:T.t,week:Math.floor(dayDiff(T.wk1,monday(d))/7)+1,T}}return null}
 function weekName(d,short){const tw=termWeek(d);if(!tw)return'';return short?(tw.t?`T${tw.t} W${tw.week}`:`Week ${tw.week}`):(tw.t?`Term ${tw.t}, Week ${tw.week}`:`Week ${tw.week}`)}
 function syncTerm(){if(!nsw())return;const T=NSW_TERMS.find(T=>TODAY<=T.end);if(T){S.settings.termStart=T.start;S.settings.termEnd=T.end}}
+function nswPubHol(d){
+  const y=+d.slice(0,4),iso=x=>x.toLocaleDateString('en-CA'),D=(m,dd)=>new Date(y,m-1,dd),add=(x,n)=>new Date(x.getFullYear(),x.getMonth(),x.getDate()+n);
+  const a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1,east=new Date(y,mo-1,da);
+  const nthMon=(mon,n)=>{let x=D(mon,1);while(x.getDay()!==1)x=add(x,1);return add(x,7*(n-1))};
+  const H={};const put=(x,l)=>{H[iso(x)]=H[iso(x)]||l};
+  const obs=(x,l)=>{put(x,l);const w=x.getDay();if(w===6)put(add(x,2),l+' (additional day)');if(w===0)put(add(x,1),l+' (additional day)')};
+  obs(D(1,1),"New Year's Day");obs(D(1,26),'Australia Day');put(add(east,-2),'Good Friday');put(add(east,-1),'Easter Saturday');put(east,'Easter Sunday');put(add(east,1),'Easter Monday');
+  put(D(4,25),'Anzac Day');put(nthMon(6,2),"King's Birthday public holiday");put(nthMon(10,1),'Labour Day');
+  const xm=D(12,25),w=xm.getDay();put(xm,'Christmas Day');put(D(12,26),'Boxing Day');
+  if(w===6){put(D(12,27),'Christmas Day (additional day)');put(D(12,28),'Boxing Day (additional day)')}else if(w===0){put(D(12,27),'Christmas Day (additional day)')}else if(w===5){put(D(12,28),'Boxing Day (additional day)')}
+  return H[d]||'';
+}
+/* Why a weekday has no lessons, in plain words. */
+function offReason(d){const cl=closureAt(d);if(cl)return cl.label;const ph=nsw()?nswPubHol(d):'';if(!inTerm(d))return ph?'School holidays · '+ph:'School holidays';return ph||'No lessons'}
 function closureAt(d){const u=S.settings.closures.find(c=>c.date===d);if(u)return u;if(nsw()){const l=NSW_HOL[d]||NSW_SDD[d];if(l)return{date:d,label:l,auto:true}}return null}
 
 /* ---------- timetable engine ---------- */
@@ -430,7 +450,7 @@ function periodEditor(){
   const two=twoWeekBells();let day=+ui.perDay||1;if(day<1||day>(two?10:5))day=1;ui.perDay=day;
   const tab=k=>`<button class="sm ${day===k?'pri':''}" data-act="perday" data-d="${k}" aria-pressed="${day===k}">${keyShort(k)}${k>5&&ownB(k)?' •':''}</button>`;
   const tabs=two?`<div class="wkrow"><span class="small"><b>Week A</b></span>${[1,2,3,4,5].map(tab).join('')}</div><div class="wkrow"><span class="small"><b>Week B</b></span>${[6,7,8,9,10].map(tab).join('')}</div>`:[1,2,3,4,5].map(tab).join('');
-  const head=`<div class="row" style="margin:4px 0 12px;gap:6px;align-items:flex-start"><div>${tabs}</div><span style="margin-left:auto"></span><button class="sm" data-act="schoolbells">Use our school's bell times</button>${AI?'<button class="sm acc" data-act="bellphoto">Read bell times from a photo</button>':''}</div>`;
+  const head=`<div class="row" style="margin:4px 0 12px;gap:6px;align-items:flex-start"><div>${tabs}</div><span style="margin-left:auto"></span><button class="sm" data-act="schoolbells">Use Moorebank's default bell times</button>${AI?'<button class="sm acc" data-act="bellphoto">Read bell times from a photo</button>':''}</div>`;
   if(day>5&&!ownB(day))return head+`<div class="card" style="background:var(--bg)"><p style="margin:0 0 10px"><b>${keyName(day)}</b> uses the same bell times as Week A ${DL[day-5]}.</p><button class="sm pri" data-act="bdiff">Make ${keyName(day)} different</button></div>`;
   const rows=dayRows(day),hidden=S.periods.map((p,i)=>({p,i})).filter(x=>ptimes(x.p,day).off),wk=day>5?[6,7,8,9,10]:[1,2,3,4,5];
   return head+`<p class="small mute" style="margin:0 0 10px">${keyName(day)}'s bell times, in order. <b>Lessons</b> are the periods you can put classes in; periods with the same name line up across days in your timetable. <b>Breaks and other</b> rows (roll call, recess, lunch, staff meeting, notes like "Years 11–12 finish") show on your Today page.${day>5?` <button class="link" data-act="bsame">Make it the same as Week A again</button>`:''}</p>
@@ -576,7 +596,7 @@ window.addEventListener('hashchange',route);
 
 function keep(){setTimeout(()=>{const a=document.activeElement,ds=a&&a!==document.body?Object.entries(a.dataset):[];const sel=ds.length?ds.map(([k,v])=>`[data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${CSS.escape(v)}"]`).join(''):null;
   const open=[...document.querySelectorAll('details[open][data-k]')].map(d=>d.dataset.k);render();open.forEach(k=>{const d=document.querySelector(`details[data-k="${CSS.escape(k)}"]`);if(d)d.open=true});if(sel){const n=document.querySelector(sel);if(n)n.focus()}},0)}
-function render(){applyTheme();if(ui.workPop&&!(ui.wiz==null&&ui.view==='classes'&&ui.classTab==='work'&&cls(ui.classId)))ui.workPop=false;document.querySelector('.app').classList.toggle('popmode',!!ui.workPop);if(ui.wiz!=null){$('#nav').innerHTML='';$('#main').innerHTML=vWizard();return}nav();const fb=fileBar();const f={today:vToday,week:vWeek,classes:vClasses,rooms:vRooms,tasks:vTasks,cover:vCover,setup:vSetup}[ui.view];$('#main').innerHTML=fb+(S.settings.sample?`<p class="sample">Showing sample classes and lessons so you can try things out. When you're ready, go to Setup and tap Clear sample data — the setup wizard opens so you can enter your own.</p>`:'')+f();fitWeek();const tw=document.querySelector('.wk th.today');if(tw){const sc=tw.closest('.scroll');if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=tw.offsetLeft-(sc.querySelector('th')?.offsetWidth||0)}const p=$('#coverPrev');if(p)p.innerHTML=coverHTML(ui.coverDate).replace(/^[\s\S]*<body>|<\/body>[\s\S]*$/g,'')}
+function render(){applyTheme();if(ui.workPop&&!(ui.wiz==null&&ui.view==='classes'&&ui.classTab==='work'&&cls(ui.classId)))ui.workPop=false;document.querySelector('.app').classList.toggle('popmode',!!ui.workPop);if(ui.wiz!=null){$('#nav').innerHTML='';$('#main').innerHTML=vWizard();return}nav();const fb=fileBar();const f={today:vToday,week:vWeek,classes:vClasses,rooms:vRooms,tasks:vTasks,cover:vCover,setup:vSetup}[ui.view];$('#main').innerHTML=fb+(S.settings.sample?`<p class="sample">Showing sample classes and lessons so you can try things out. When you're ready, go to Setup and tap Clear sample data — the setup wizard opens so you can enter your own.</p>`:'')+f();fitWeek();const tw=document.querySelector('.wk th.today');if(tw){const sc=tw.closest('.scroll');if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=tw.offsetLeft-(sc.querySelector('th')?.offsetWidth||0)}const p=$('#coverPrev');if(p){p.onload=()=>{try{p.style.height=Math.max(300,p.contentDocument.documentElement.scrollHeight+20)+'px'}catch(e){p.style.height='1100px'}};p.srcdoc=coverHTML(ui.coverDate)}}
 
 /* ---------- Today ---------- */
 function eventsOn(d){
@@ -763,9 +783,10 @@ function dayEdit(d,id){
    Rows are the distinct start times across the days shown. Each day's items span the rows they cover,
    and a cell names its period only when it differs from the usual one at that time (e.g. Sport on Tuesday). */
 function dayGrid(cols,cell,opts={}){
-  const live=cols.filter(c=>!c.closed);
+  const open=cols.filter(c=>!c.closed),live=open.length?open:cols.filter(c=>c.items&&c.items.length);
   const starts=[...new Set(live.flatMap(c=>c.items.map(i=>toMin(i.start))))].filter(t=>t<9999).sort((a,b)=>a-b);
-  if(!starts.length)return`<p class="mute">${opts.empty||'No bell times set up yet.'}</p>`;
+  if(!starts.length){if(!cols.length||!cols.every(c=>c.closed))return`<p class="mute">${opts.empty||'No bell times set up yet.'}</p>`;
+    return`<table class="dg ${opts.cls||''} alloff"><thead><tr>${opts.corner?`<th class="rl">${opts.corner}</th>`:''}${cols.map(c=>`<th class="${c.thCls||''}" ${c.thAttr||''}>${c.head}</th>`).join('')}</tr></thead><tbody><tr>${opts.corner?'<th class="rl"></th>':''}${cols.map(c=>`<td class="closedcol ${c.offCls||''}"><span>${esc(c.closed)}</span></td>`).join('')}</tr></tbody></table>`}
   const major=(t,f)=>{const n={};live.forEach(c=>c.items.filter(i=>toMin(i.start)===t).forEach(i=>{const v=f(i);n[v]=(n[v]||0)+1}));return Object.entries(n).sort((a,b)=>b[1]-a[1])[0]?.[0]||''};
   const ref=live[0],rowLab=starts.map(t=>{const it=ref.items.find(i=>toMin(i.start)===t);return it?it.label:''}),rowKind=starts.map(t=>major(t,i=>i.kind));
   const plan=cols.map(c=>{if(c.closed)return null;const its=[...c.items].filter(i=>toMin(i.start)<9999).sort((a,b)=>toMin(a.start)-toMin(b.start)),cells={};
@@ -775,7 +796,7 @@ function dayGrid(cols,cell,opts={}){
     return cells});
   const skip=cols.map(()=>0);
   return`<table class="dg ${opts.cls||''}"><thead><tr><th class="rl">${opts.corner||''}</th>${cols.map(c=>`<th class="${c.thCls||''}" ${c.thAttr||''}>${c.head}</th>`).join('')}</tr></thead><tbody>${starts.map((t,ri)=>`<tr class="${rowKind[ri]==='break'?'brkrow thin':''}"><th class="rl" scope="row">${rowLab[ri]?`${esc(rowLab[ri])}<small>${esc(fromMin(t))}</small>`:`<span class="rlt">${esc(fromMin(t))}</span>`}</th>${cols.map((c,ci)=>{
-    if(c.closed)return ri===0?`<td class="closedcol" rowspan="${starts.length}"><span>${esc(c.closed)}</span></td>`:'';
+    if(c.closed)return ri===0?`<td class="closedcol ${c.offCls||''}" rowspan="${starts.length}"><span>${esc(c.closed)}</span></td>`:'';
     if(skip[ci]>ri)return'';const P=plan[ci];
     if(P[ri]){skip[ci]=ri+P[ri].span;return cell(P[ri].items,{rowspan:P[ri].span,rowLabel:rowLab[ri],col:c,unique:it=>it.label!==rowLab[ri]})}
     let r2=ri+1;while(r2<starts.length&&!P[r2])r2++;skip[ci]=r2;return`<td class="gap" rowspan="${r2-ri}"></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
@@ -796,13 +817,14 @@ setInterval(()=>{const a=document.activeElement;if(ui.view==='week'&&ui.wiz==nul
 function inTermWeek(m){return[0,1,2,3,4].some(i=>inTerm(addD(m,i)))}
 function vWeek(){
   const m=ui.week,days=[0,1,2,3,4].map(i=>addD(m,i));
+  const allOff=[0,1,2,3,4].every(i=>!inTerm(addD(m,i)));
   const wn=weekName(m),ab=+S.settings.cycle===2&&S.settings.mode==='week'&&inTermWeek(m)?'Week '+weekLetter(m):'';
   const f5=addD(m,4),sameY=m.slice(0,4)===f5.slice(0,4);
-  const sub=[`${fmt(m,sameY?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'numeric'})} – ${fmt(f5,{day:'numeric',month:'short',year:'numeric'})}`,ab].filter(Boolean).join(' · ');
-  const head=d=>`<div class="dh"><span class="dn">${parse(d).getDate()}</span><span class="dw">${DN[dow(d)]}${S.settings.mode==='days'&&slotsFor(d).length?`<br><span style="font-weight:400">Day ${cycleDay(d)}</span>`:''}</span></div>${eventsOn(d).map(e=>`<div class="ev">${esc(e.t)}</div>`).join('')}${S.notes[d]?`<div class="ev notehint">Note: ${esc(S.notes[d].split('\n')[0].slice(0,40))}</div>`:''}`;
+  const sub=[`${fmt(m,sameY?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'numeric'})} – ${fmt(f5,{day:'numeric',month:'short',year:'numeric'})}`,ab,allOff&&!wn?'School holidays':''].filter(Boolean).join(' · ');
+  const head=d=>`<div class="dh"><span class="dn">${parse(d).getDate()}</span><span class="dw">${DN[dow(d)]}${S.settings.mode==='days'&&slotsFor(d).length?`<br><span style="font-weight:400">Day ${cycleDay(d)}</span>`:''}</span></div>${eventsOn(d).filter(e=>!(closureAt(d)&&/^Closed: /.test(e.t))).map(e=>`<div class="ev">${esc(e.t)}</div>`).join('')}${S.notes[d]?`<div class="ev notehint">Note: ${esc(S.notes[d].split('\n')[0].slice(0,40))}</div>`:''}`;
   const cols=days.map(d=>{const sl=slotsFor(d),cl=closureAt(d);
     const c={head:head(d),date:d,thCls:d===TODAY?'today':'',thAttr:d===TODAY?'aria-current="date"':''};
-    if(!sl.length){c.closed=cl?cl.label:!inTerm(d)?'Holidays':'No lessons';return c}
+    if(!sl.length){c.items=bellItems(bellKey(d));c.closed=offReason(d);c.offCls=cl?(cl.auto&&/development/i.test(cl.label)?'sdd':'hol'):nsw()&&nswPubHol(d)?'hol':!inTerm(d)?'vac':'';return c}
     c.ck=colKey(d);c.items=[...sl.map(x=>({kind:'lesson',label:x.p.label,start:x.p.start,end:x.p.end,s:x})),...bellsFor(bellKey(d)).map(b=>({kind:'break',label:b.label,start:b.start,end:b.end,b}))];return c});
   const grid=dayGrid(cols,(its,o)=>{
     const L=its.find(i=>i.kind==='lesson');const d=o.col.date;
@@ -815,10 +837,11 @@ function vWeek(){
   <div class="scroll" id="wkgrid">${grid}</div>`;
 }
 function fitWeek(){const g=document.getElementById('wkgrid');if(!g)return;const t=g.querySelector('table.dg');if(!t)return;
-  /* Shrink lesson rows a little so the week fits the window, but never below two lines of text: nothing is cut off. */
-  const rows=[...t.tBodies[0].rows].filter(r=>!r.classList.contains('thin')),n=rows.length||1;
-  t.style.setProperty('--rowh','78px');const over=t.getBoundingClientRect().bottom+scrollY-innerHeight+16;
-  if(over>0)t.style.setProperty('--rowh',Math.max(58,Math.floor(78-over/n))+'px')}
+  /* Rows start at 78px. On a tall screen they grow to fill half the spare space below the week (not all of it);
+     on a short screen they shrink to fit, never below two lines of text. */
+  const n=[...t.tBodies[0].rows].filter(r=>!r.classList.contains('thin')).length||1,room=()=>innerHeight-t.getBoundingClientRect().top-18;
+  t.style.setProperty('--rowh','78px');const spare=room()-t.getBoundingClientRect().height;
+  const h=spare>0?Math.min(160,Math.floor(78+spare/2/n)):Math.max(58,Math.floor(78+spare/n));t.style.setProperty('--rowh',h+'px')}
 addEventListener('resize',()=>{if(ui.view==='week')fitWeek()});
 
 /* ---------- Classes ---------- */
@@ -981,22 +1004,60 @@ function vTasks(){
 }
 
 /* ---------- Cover pack ---------- */
+/* ---------- cover pack ----------
+   What goes in is chosen on the Cover pack page: which of the day's classes, and which parts.
+   Print layout is compact A4: several classes to a page, each kept whole; the seating plan is cropped
+   to the room's furniture and sized to sit beside the lesson (or full width if chosen). */
+const COVER_PARTS=[['plan','Lesson plan',1],['homework','Homework',1],['links','Links and resources',1],['cnotes','Class notes',1],['seating','Seating plan',1],['roll','Class list',0],['duties','Your duties that day',1],['dnotes','Your notes for the day',0]];
+function coverOpts(){const o=S.settings.cover||(S.settings.cover={});o.inc=o.inc||{};COVER_PARTS.forEach(([k,,on])=>{if(o.inc[k]===undefined)o.inc[k]=!!on});o.size=o.size||'compact';return o}
+function coverSlots(d){return slotsFor(d).filter(s=>cls(s.classId))}
+function coverPicked(d){const sk=ui.coverSkip&&ui.coverSkip.d===d?ui.coverSkip.k:[];return coverSlots(d).filter(s=>!sk.includes(s.key))}
+function seatPrint(rr,c,assign,full){
+  /* crop to everything in the room, plus a small margin, so the plan isn't mostly empty floor */
+  const pts=[];rr.items.forEach(it=>{const r=Math.hypot(it.w,it.h)/2;pts.push([it.x-r,it.y-r],[it.x+r,it.y+r])});seatsOf(rr).forEach(q=>pts.push([q.x-50,q.y-30],[q.x+50,q.y+30]));
+  let x0=Math.max(0,Math.min(...pts.map(q=>q[0]))-20),y0=Math.max(0,Math.min(...pts.map(q=>q[1]))-36),x1=Math.min(RW,Math.max(...pts.map(q=>q[0]))+20),y1=Math.min(RH,Math.max(...pts.map(q=>q[1]))+20);
+  if(!pts.length){x0=0;y0=0;x1=RW;y1=RH}const bw=x1-x0,bh=y1-y0;
+  return`<div class="pcw ${full?'full':''}" style="aspect-ratio:${bw}/${bh};--fs:${(1.25*RW/bw).toFixed(3)}cqw"><div class="pc" style="width:${(RW/bw*100).toFixed(2)}%;height:${(RH/bh*100).toFixed(2)}%;left:${(-x0/bw*100).toFixed(2)}%;top:${(-y0/bh*100).toFixed(2)}%">${roomHTML(rr,{mode:'print',c,assign})}</div></div>`;
+}
 function coverHTML(d){
-  const sl=slotsFor(d).filter(s=>cls(s.classId));
-  const css='body{font-family:Arial,sans-serif;color:#111;margin:24px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:22px 0 6px;border-bottom:2px solid #111;padding-bottom:4px}.k{color:#555}pre{white-space:pre-wrap;font:14px Arial}.pc{width:680px;max-width:100%;page-break-inside:avoid}.pc .canvas{position:relative;aspect-ratio:4/3;border:2px solid #111;background:#fff;overflow:hidden}.pc .frontlbl{position:absolute;left:50%;top:3.6%;transform:translateX(-50%);font-size:9px;color:#666}.pc .obj{position:absolute;border:1px solid #888;background:#f1f1f1;display:flex;align-items:center;justify-content:center;font-size:8px;color:#444;box-sizing:border-box}.pc .o-round{border-radius:50%}.pc .o-board{background:#fff;border:2px solid #555}.pc .o-door{background:#8d6e63}.pc .o-window{background:#bfe3f5;border:0}.pc .o-label{background:none;border:1px dashed #aaa;font-weight:bold}.pc .stag{position:absolute;transform:translate(-50%,-50%);width:8.3%;height:4.4%;border:1px solid #333;background:#fff;font-size:8.5px;line-height:1.05;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;box-sizing:border-box}.pc .stag small{font-size:7.5px}.pc .stag.empty{border-style:dashed}.cls{page-break-after:always}';
-  const body=sl.map(s=>{const c=cls(s.classId),L=lessonOf(s),sp=S.rooms&&S.rooms.length?seating(c):null,rr=sp&&room(sp.roomId);
-    return `<div class="cls"><h2>${esc(s.p.label)} (${esc(s.p.start)}–${esc(s.p.end)}) · ${esc(c.name)} · Room ${esc(c.room)}</h2>
-    <p><b>Lesson:</b> ${L?esc(L.title):'No plan entered'}</p>${L&&L.plan?`<pre>${esc(L.plan)}</pre>`:''}${L&&L.homework?`<p><b>Homework:</b> ${esc(L.homework)}</p>`:''}
-    ${L&&(L.resources||[]).length?`<p><b>Resources:</b></p><ul>${L.resources.map(r=>`<li>${esc(r.label)}: ${esc(r.url)}</li>`).join('')}</ul>`:''}
-    ${c.notes?`<p><b>Class notes:</b> ${esc(c.notes)}</p>`:''}<p class="k">${c.students.length} students</p>
-    ${rr?`<p><b>Seating plan — ${esc(rr.name)}</b></p><div class="pc">${roomHTML(rr,{mode:'print',c,assign:sp.assign})}</div>`:''}</div>`}).join('');
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Cover pack ${d}</title><style>${css}</style></head><body><h1>Cover pack — ${esc(fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</h1><p class="k">${esc(S.settings.teacher||'')} ${esc(dayLabel(d))}</p>${body||'<p>No lessons on this day.</p>'}</body></html>`;
+  const o=coverOpts(),I=o.inc,sl=coverPicked(d),full=o.size==='full';
+  const css=`@page{size:A4;margin:11mm}*{box-sizing:border-box}
+body{font:10pt/1.35 Arial,Helvetica,sans-serif;color:#111;margin:0}@media screen{body{max-width:188mm;margin:14px auto;padding:0 10px}}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2pt solid #111;padding-bottom:4pt;margin-bottom:7pt}.hd h1{font-size:14pt;margin:0}.k{color:#555}
+.box{border:1pt solid #999;border-radius:3pt;padding:4pt 7pt;margin:0 0 7pt;font-size:9.5pt}.box b{margin-right:4pt}
+.cls{border:1pt solid #999;border-radius:3pt;margin:0 0 7pt;break-inside:avoid;page-break-inside:avoid}
+.np .cls+.cls{break-before:page;page-break-before:always}
+.ch{background:#e8e8e8;padding:3.5pt 7pt;display:flex;flex-wrap:wrap;gap:2pt 12pt;align-items:baseline;border-bottom:1pt solid #999}.ch b{font-size:11pt}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8pt;padding:5pt 7pt}.cb.one{grid-template-columns:minmax(0,1fr)}
+.cb p{margin:0 0 3pt}pre{white-space:pre-wrap;font:inherit;margin:0 0 4pt}ul{margin:0 0 4pt;padding-left:13pt}li{margin:0 0 1pt}.lk{overflow-wrap:anywhere;font-size:9pt}
+.roll{columns:3;column-gap:10pt;font-size:8.5pt;margin:2pt 0 0;padding:0;list-style:none}
+.side{width:112mm}.pcw{position:relative;overflow:hidden;border:1pt solid #555;container-type:inline-size;background:#fff}.pcw.full{width:100%;margin-top:4pt}.side .pcw{width:100%}
+.pc{position:absolute}.pc .canvas{position:absolute;inset:0;width:100%;height:100%}.frontlbl{position:absolute;left:50%;top:3.6%;transform:translateX(-50%);font-size:calc(var(--fs)*.8);color:#666}
+.obj{position:absolute;border:1px solid #888;background:#f1f1f1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--fs)*.85);color:#444;box-sizing:border-box;text-align:center;line-height:1}.o-round{border-radius:50%}.o-board{background:#fff;border:1.5px solid #555}.o-door{background:#8d6e63}.o-window{background:#bfe3f5;border:0}.o-label{background:none;border:1px dashed #aaa;font-weight:bold}
+.stag{position:absolute;transform:translate(-50%,-50%);width:8.3%;height:4.6%;border:1px solid #333;background:#fff;font-size:var(--fs);line-height:1.05;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;box-sizing:border-box;padding:0 1px}.stag small{font-size:calc(var(--fs)*.85)}.stag b{white-space:nowrap}.stag.empty{border-style:dashed}
+.lbl{font-weight:bold;font-size:9pt;margin:0 0 2pt}`;
+  const tcap=s=>`${esc(s.start||s.p.start)} – ${esc(s.end||s.p.end)}`;
+  let duties='';if(I.duties){const ds=[];slotsFor(d).forEach(s=>{if(isAct(s.classId))ds.push(`${esc(s.p.label)} (${tcap(s)}): ${esc(actText(s.classId))}`)});bellsFor(bellKey(d)).forEach(bk=>{const v=slotVal(d,'b:'+bk.id),bc=cls(v);if(bc||isAct(v))ds.push(`${esc(bk.label)} (${esc(bk.start)} – ${esc(bk.end)}): ${esc(bc?bc.name:actText(v))}`)});if(ds.length)duties=`<div class="box"><b>Duties</b>${ds.join(' · ')}</div>`}
+  const dnote=I.dnotes&&S.notes[d]?`<div class="box"><b>Notes</b><pre style="margin:2pt 0 0">${esc(S.notes[d])}</pre></div>`:'';
+  const body=sl.map(s=>{const c=cls(s.classId),L=lessonOf(s),sp0=I.seating&&S.rooms&&S.rooms.length?seating(c):null,sp=sp0&&Object.values(sp0.assign||{}).some(v=>c.students.some(st=>st.id===v))?sp0:null,rr=sp&&room(sp.roomId);
+    const plan=I.seating&&rr&&!full?`<div class="side">${seatPrint(rr,c,sp.assign,false)}</div>`:'';
+    const res=I.links&&L&&(L.resources||[]).length?`<p class="lbl">Links</p><ul>${L.resources.map(r=>`<li class="lk">${r.label&&r.label!==r.url?esc(r.label)+': ':''}<a href="${/^https?:/i.test(r.url||'')?esc(r.url):'#'}">${esc(r.url)}</a></li>`).join('')}</ul>`:'';
+    const text=`<p><b>${L&&L.title?esc(L.title):'No lesson plan entered'}</b></p>${I.plan&&L&&L.plan?`<pre>${esc(L.plan)}</pre>`:''}${I.homework&&L&&L.homework?`<p><b>Homework:</b> ${esc(L.homework)}</p>`:''}${res}${I.cnotes&&c.notes?`<p><b>Class notes:</b> ${esc(c.notes)}</p>`:''}${I.roll&&c.students.length?`<p class="lbl">Class list</p><ul class="roll">${c.students.map(st=>`<li>${esc((st.first+' '+(st.last||'')).trim())}</li>`).join('')}</ul>`:''}`;
+    return `<section class="cls"><div class="ch"><b>${esc(c.name)}</b><span>${esc(s.p.label)} · ${tcap(s)}</span>${c.room?`<span>Room ${esc(c.room)}</span>`:''}<span class="k">${c.students.length} students</span></div>
+     <div class="cb ${plan?'':'one'}"><div>${text}${I.seating&&rr&&full?seatPrint(rr,c,sp.assign,true):''}</div>${plan}</div></section>`}).join('');
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Cover pack ${d}</title><style>${css}</style></head><body class="${o.newPage?'np':''}"><div class="hd"><h1>Cover — ${esc(fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</h1><span class="k">${esc(S.settings.teacher||'')}${S.settings.teacher&&dayLabel(d)?' · ':''}${esc(dayLabel(d))}</span></div>${duties}${dnote}${body||'<p>No classes chosen for this day.</p>'}</body></html>`;
 }
 function vCover(){
-  const d=ui.coverDate,html=coverHTML(d);
-  return `<div class="top"><h1>Cover pack</h1><div class="row"><input type="date" value="${d}" data-act="coverdate" aria-label="Date"><button class="pri" data-act="printcover">Print</button><button data-act="dlcover">Download</button></div></div>
-  <p class="mute small">Lessons, rooms, plans, resource addresses, class notes and named seating plans for the day. Print it straight away, or download it to email to the front office.</p>
-  <div class="sheet" id="coverPrev"></div>`;
+  const d=ui.coverDate,o=coverOpts(),all=coverSlots(d),pick=new Set(coverPicked(d).map(s=>s.key));
+  const cl=closureAt(d)||(!schoolDay(d)?{label:'Weekend'}:null);
+  return `<div class="top"><h1>Cover pack</h1><div class="row"><input type="date" value="${d}" data-act="coverdate" aria-label="Date"><button class="pri" data-act="printcover" ${pick.size?'':'disabled'}>Print</button><button data-act="dlcover" ${pick.size?'':'disabled'}>Download</button></div></div>
+  <div class="covergrid"><div class="card covopts"><h3 style="margin-top:0">Classes</h3>
+    ${all.length?all.map(s=>{const c=cls(s.classId);return`<label class="chk"><input type="checkbox" class="check" data-covk="${esc(s.key)}" ${pick.has(s.key)?'checked':''}><span><b>${esc(c.name)}</b> <span class="mute small">${esc(s.p.label)} · ${esc(s.p.start)} – ${esc(s.p.end)}</span></span></label>`}).join(''):`<p class="mute small">${cl?esc(cl.label)+': no classes this day.':'No classes this day.'}</p>`}
+    <h3>Include</h3>${COVER_PARTS.map(([k,n])=>`<label class="chk"><input type="checkbox" class="check" data-covinc="${k}" ${o.inc[k]?'checked':''}><span>${n}${k==='dnotes'?' <span class="mute small">(check nothing private is in them)</span>':''}</span></label>`).join('')}
+    <h3>Seating plan</h3><label class="chk"><input type="radio" name="covsize" data-covsize="compact" ${o.size!=='full'?'checked':''}><span>Compact, beside the lesson</span></label><label class="chk"><input type="radio" name="covsize" data-covsize="full" ${o.size==='full'?'checked':''}><span>Full width, under the lesson</span></label>
+    <h3>Pages</h3><label class="chk"><input type="checkbox" class="check" data-covnp="1" ${o.newPage?'checked':''}><span>Start each class on a new page</span></label>
+    <p class="mute small" style="margin-bottom:0">Otherwise classes run on, as many as fit per A4 page, and a class is never split across pages.</p></div>
+  <div><p class="mute small" style="margin:0 0 8px">Preview (A4)</p><iframe id="coverPrev" title="Cover pack preview" class="covprev"></iframe></div></div>`;
 }
 
 /* ---------- Setup ---------- */
@@ -1142,7 +1203,7 @@ function vWizard(){
     <label for="wname">Your name (printed on cover packs)</label><input id="wname" data-set="teacher" value="${esc(st.teacher)}" style="width:min(100%,360px)">
     <div class="row" style="margin-top:20px"><button class="pri" data-act="wiznext">Start setup</button><button data-act="wizsample">Explore with sample data first</button><button data-act="import">Restore from a backup</button>${FS_OK?'<button data-act="fileopen">Open my Daybook file</button>':''}</div></div>`;
   if(n===1)body=`<p class="mute">Choose your school calendar and how your timetable repeats. NSW public schools can use the built-in calendar, so term dates, holidays and week numbers fill in on their own.</p><div class="grid2">${secCycle()}${secClosures()}</div>`+nav();
-  if(n===2)body=`<p class="mute">Set your bell times for each day: lessons, plus breaks like roll call, recess and lunch. <b>Use our school's bell times</b> fills in the whole fortnight, including Sport on Tuesday and the Wednesday staff meeting. Check each day and change anything that's different for you.</p>${secPeriods()}`+nav();
+  if(n===2)body=`<p class="mute">Set your bell times for each day: lessons, plus breaks like roll call, recess and lunch. <b>Use Moorebank's default bell times</b> fills in the whole fortnight, with every term starting on Week A, including Sport on Tuesday and the Wednesday staff meeting. Check each day and change anything that's different for you.</p>${secPeriods()}`+nav();
   if(n===3)body=`<p class="mute">Add each class you teach, with its room. The colour follows the class through the whole planner.${AI?' Or skip ahead: the Timetable step can read a photo of your timetable and create your classes for you.':''}</p>${secClasses()}`+nav(S.classes.length?'Next':'Next (add classes later)');
   if(n===4)body=`<p class="mute">Optional — paste each roll, one student per line as <b>First Last</b>. Add <b>, Group</b> after a name to group students. You can do this later in Classes.</p>
     ${S.classes.map((c,i)=>`<div class="card" style="margin-bottom:14px;border-left:6px solid ${esc(c.colour)}"><h3>${esc(c.name)}</h3><textarea data-roll="${i}" placeholder="Aisha Nguyen&#10;Ben Smith, Support">${esc(c.students.map(s=>s.first+' '+s.last+(s.group?', '+s.group:'')).join('\n'))}</textarea><p class="small mute" style="margin:6px 0 0">${c.students.length} students</p></div>`).join('')||'<p class="mute">No classes yet — go back to add some, or skip this step.</p>'}`+nav();
@@ -1452,10 +1513,13 @@ document.addEventListener('click',e=>{
     bdiff:()=>{const d=ui.perDay;if(d>5){copyDay(d-5,d);save();render()}},
     bsame:()=>{const d=ui.perDay;if(d>5){sameAsA(d);save();render();toast(keyName(d)+' now matches Week A')}},
     bellphoto:()=>{close();$('#bellFile').click()},
-    schoolbells:()=>confirmBox("Use the school's bell times?",'Use them',()=>{const before=JSON.stringify({periods:S.periods,bells:S.bells}),sb=schoolBells();
+    schoolbells:()=>confirmBox("Use Moorebank's default bell times?",'Use them',()=>{const before=JSON.stringify({periods:S.periods,bells:S.bells,st:{cycle:S.settings.cycle,abMode:S.settings.abMode,abTerm:S.settings.abTerm}}),sb=schoolBells();
       sb.periods.forEach(p=>{const ex=S.periods.find(x=>samePeriod(x.label,p.label));if(ex)p.id=ex.id});
       const used=new Set(Object.keys(S.timetable).map(k=>k.split('|')[1]));S.periods.forEach(p=>{if(!sb.periods.some(x=>x.id===p.id)&&used.has(p.id))sb.periods.push({...p,times:{1:{off:true},2:{off:true},3:{off:true},4:{off:true},5:{off:true}}})});
-      S.periods=sb.periods;S.bells=sb.bells;save();render();toast('School bell times loaded',()=>{const b=JSON.parse(before);S.periods=b.periods;S.bells=b.bells})},'<p>Warning bell and roll call, Periods 1–5 with Sport on Tuesday, Period 4 after lunch on Wednesday, plus roll call, recess and lunches. In Week B, Friday also notes that Years 11–12 finish at 1:23pm. Classes already in your timetable stay in the period with the same name (P1 becomes Period 1). You can undo straight after.</p>'),
+      S.periods=sb.periods;S.bells=sb.bells;
+      /* Moorebank runs a fortnight that restarts each term on Week A. */
+      S.settings.cycle=2;S.settings.abMode='odd';S.settings.abTerm={};
+      save();render();toast('Moorebank bell times loaded',()=>{const b=JSON.parse(before);S.periods=b.periods;S.bells=b.bells;Object.assign(S.settings,b.st)})},'<p>Warning bell and roll call, Periods 1–5 with Sport on Tuesday, Period 4 after lunch on Wednesday, plus roll call, recess and lunches. In Week B, Friday also notes that Years 11–12 finish at 1:23pm. Classes already in your timetable stay in the period with the same name (P1 becomes Period 1). It also sets a two-week timetable where <b>every term starts on Week A</b>. You can undo straight after.</p>'),
     wiznext:()=>{if(ui.wiz>=WSTEPS.length-1)finishWizard();else{ui.wiz++;render();scrollTo(0,0)}},
     wizback:()=>{ui.wiz=Math.max(0,ui.wiz-1);render();scrollTo(0,0)},
     wizdone:()=>finishWizard(),
@@ -1564,6 +1628,10 @@ document.addEventListener('change',e=>{
   if(el.dataset.tt){const k=el.dataset.tt;if(el.value==='__act'){el.value=S.timetable[k]||'';slotEdit(k,'Duty or activity');setTimeout(()=>{const a=$('#se_a');if(a)a.focus()},40);return}if(el.value)S.timetable[k]=el.value;else delete S.timetable[k];save();keep();return}
   if(a==='pickday'&&el.value){ui.day=el.value;later(el)}
   if(a==='coverdate'&&el.value){ui.coverDate=el.value;later(el)}
+  if(el.dataset.covk){const d=ui.coverDate;if(!ui.coverSkip||ui.coverSkip.d!==d)ui.coverSkip={d,k:[]};const k=el.dataset.covk;ui.coverSkip.k=el.checked?ui.coverSkip.k.filter(x=>x!==k):[...ui.coverSkip.k,k];keep();return}
+  if(el.dataset.covinc){coverOpts().inc[el.dataset.covinc]=el.checked;save();keep();return}
+  if(el.dataset.covsize){coverOpts().size=el.dataset.covsize;save();keep();return}
+  if(el.dataset.covnp){coverOpts().newPage=el.checked;save();keep();return}
   if(a==='classroom'){const sp=seating(cls(ui.classId));sp.roomId=el.value;ui.sel=null;save();render()}
   if(el.dataset.roomf){const r=room(ui.roomId);r[el.dataset.roomf]=el.value.trim();save();keep();return}
   if(el.dataset.objf){const it=curObj();if(!it)return;const f=el.dataset.objf;it[f]=f==='label'?el.value:clamp(+el.value||OBJ[it.type][f],6,1200);save();keep();return}
