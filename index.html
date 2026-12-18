@@ -199,7 +199,10 @@ td.off{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line)
 
 /* modal */
 .ov{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:9;overflow-y:auto}
-.ov.on{display:flex}.modal{background:var(--bg);border-radius:16px;max-width:680px;width:100%;padding:22px;border:1px solid var(--line)}
+.ov.on{display:flex}.modal{background:var(--bg);border-radius:16px;max-width:680px;width:100%;padding:22px;border:1px solid var(--line);position:relative}
+.modal>.mx+*{padding-right:46px}
+.mx{position:absolute;top:10px;right:10px;width:40px;height:40px;min-height:0;min-width:0;padding:0;border-radius:10px;border:1px solid transparent;background:none;font-size:26px;line-height:1;color:var(--mute);cursor:pointer}.mx:hover,.mx:focus-visible{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.discard{position:sticky;bottom:-22px;margin:16px -22px -22px;padding:14px 22px;background:var(--panel);border-top:2px solid var(--acc);border-radius:0 0 16px 16px}.discard p{margin:0 0 10px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:700;display:none;z-index:10;align-items:center;gap:12px}
 .toast.on{display:flex}.toast button{min-height:32px;background:var(--acc);color:var(--accink);border:0}
 .covergrid{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}@media(max-width:900px){.covergrid{grid-template-columns:1fr}}
@@ -764,7 +767,7 @@ function dayEdit(d,id){
    ${isB?'':`<label for="de_c">Class</label><select id="de_c" style="width:100%"><option value="">— none —</option>${S.classes.map(x=>`<option value="${x.id}" ${cur===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`}
    <label for="de_a">${isB?'Duty or activity':'or a duty / activity'}</label><input id="de_a" list="de_l" value="${esc(actText(cur))}" placeholder="e.g. Playground duty" style="width:100%"><datalist id="de_l">${ACT_SUGGEST.map(a=>`<option value="${esc(a)}">`).join('')}</datalist>
    ${oldL?`<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px"><input type="checkbox" class="check" id="de_m" checked> If ${esc(cls(cur).name)} isn't on, move its plan (${esc(oldL.title||'untitled')}) and later lessons along one</label>`:''}
-   <div class="row" style="margin-top:16px"><button class="pri" id="de_y">Save</button><button id="de_n">Cancel</button>${ov?'<button id="de_r" style="margin-left:auto">Back to timetable</button>':''}</div>`);
+   <div class="row" style="margin-top:16px"><button class="pri" data-save id="de_y">Save</button><button id="de_n">Cancel</button>${ov?'<button id="de_r" style="margin-left:auto">Back to timetable</button>':''}</div>`);
   const c=$('#de_c'),a=$('#de_a');if(c){c.onchange=()=>{if(c.value)a.value='';upd()};a.oninput=()=>{if(a.value.trim())c.value='';upd()}}
   const upd=()=>{const y=$('#de_y');if(y)y.textContent=c&&c.value?'Save and plan lesson':'Save'};upd();
   const apply=v=>{const sn=JSON.stringify({lessons:S.lessons,days:S.days});const oc=cls(cur)&&!isB?cur:null;
@@ -1214,11 +1217,25 @@ function vWizard(){
 function finishWizard(){S.settings.setupDone=true;ui.wiz=null;save();if(ui.wizEdit){ui.wizEdit=false;location.hash='setup';ui.view='setup';render();scrollTo(0,0);toast('Changes saved');return}location.hash='today';ui.view='today';render();toast('All set — your term is filled in')}
 
 /* ---------- modal + lesson editor ---------- */
-function modal(html){$('#modal').innerHTML=html;$('#ov').classList.add('on');setTimeout(()=>$('#modal').querySelector('input,textarea,button')?.focus(),30)}
-function close(){$('#ov').classList.remove('on')}
-$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+/* Pop-ups follow the usual web pattern for forms: clicking outside never closes them (so dragging a text selection
+   past the edge is safe); the × button or Esc closes, and if anything was typed they ask before throwing it away.
+   Ctrl/⌘+Enter presses the pop-up's Save button. */
+let modalSnap='',modalFrom=null;
+const modalVals=()=>[...$('#modal').querySelectorAll('input,textarea,select')].filter(e=>!e.closest('.discard')).map(e=>e.type==='checkbox'||e.type==='radio'?e.checked:e.value).join('\u0001');
+function modal(html){const was=$('#ov').classList.contains('on');if(!was)modalFrom=document.activeElement;
+  $('#modal').innerHTML=`<button type="button" class="mx" data-mx aria-label="Close" title="Close (Esc)">×</button>`+html;$('#ov').classList.add('on');
+  setTimeout(()=>{modalSnap=modalVals();($('#modal').querySelector('input:not([type=hidden]),textarea,select')||$('#modal').querySelector('button:not(.mx)'))?.focus()},30)}
+function close(){$('#ov').classList.remove('on');const f=modalFrom;modalFrom=null;if(f&&f.isConnected&&f.focus)setTimeout(()=>{try{f.focus({preventScroll:true})}catch(e){}},0)}
+function requestClose(){if(!$('#ov').classList.contains('on'))return;if($('#modal .discard')){$('#dk').focus();return}
+  if(modalVals()===modalSnap){close();return}
+  const d=document.createElement('div');d.className='discard';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','Unsaved changes');
+  d.innerHTML='<p><b>Discard your changes?</b> What you typed here hasn\'t been saved.</p><div class="row"><button type="button" class="pri" id="dk">Keep editing</button><button type="button" class="danger" id="dd">Discard changes</button></div>';
+  $('#modal').appendChild(d);$('#dk').onclick=()=>d.remove();$('#dd').onclick=close;$('#dk').focus()}
+$('#modal').addEventListener('click',e=>{if(e.target.closest('[data-mx]'))requestClose()});
+document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on'))return;
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){const b=$('#modal [data-save]');if(b&&!$('#modal .discard')){e.preventDefault();b.click()}}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.workPop&&!$('#ov').classList.contains('on')){ui.workPop=false;render()}},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.matches('[data-act="edit"],[data-act="seat"],[data-act="slotedit"],[data-act="dayslot"]'))e.target.click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on')){e.preventDefault();if($('#modal .discard'))$('#modal .discard').remove();else requestClose();return}if(e.key==='Enter'&&e.target.matches('[data-act="edit"],[data-act="seat"],[data-act="slotedit"],[data-act="dayslot"]'))e.target.click()});
 function confirmBox(msg,yes,fn,extra=''){modal(`<h2>${msg}</h2>${extra}<div class="row" style="margin-top:16px"><button class="pri" id="cy">${yes}</button><button id="cn">Cancel</button></div>`);$('#cy').onclick=()=>{fn();close()};$('#cn').onclick=close}
 function editLesson(k){
   const[d,pid]=k.split('|'),s=slotsFor(d).find(x=>x.key===k);if(!s||!s.classId)return;
@@ -1229,7 +1246,7 @@ function editLesson(k){
   <label for="lr">Resources — one per line: <span class="mute">Label | https://link</span></label><textarea id="lr" style="min-height:70px" placeholder="Slides | https://docs.google.com/...">${esc((L.resources||[]).map(r=>r.label+(r.url?' | '+r.url:'')).join('\n'))}</textarea>
   <label for="lh">Homework</label><input id="lh" value="${esc(L.homework)}" style="width:100%">
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="check" id="ltg" ${L.taught?'checked':''}> Taught</label>
-  <div class="row" style="margin-top:14px"><button class="pri" id="lsave">Save</button><button id="lcancel">Cancel</button></div>
+  <div class="row" style="margin-top:14px"><button class="pri" data-save id="lsave">Save</button><button id="lcancel">Cancel</button></div>
   ${had?`<h3 style="margin-top:22px">Move and reuse</h3><div class="row"><button class="sm" id="lpush">Push back one lesson</button><button class="sm" id="lreteach">Reteach next lesson</button><button class="sm" id="lpull">Remove and pull the rest forward</button></div>
   <div class="row" style="margin-top:8px"><select id="lcopyc" aria-label="Copy to class">${S.classes.filter(x=>x.id!==c.id).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="sm" id="lcopy">Copy to that class's next free lesson</button><button class="sm danger" id="ldel">Clear plan</button></div>`:''}`);
   const collect=()=>({classId:c.id,title:$('#lt').value.trim(),plan:$('#lp').value,homework:$('#lh').value.trim(),unitId:L.unitId||'',taught:$('#ltg').checked,
@@ -1485,7 +1502,7 @@ document.addEventListener('click',e=>{
       modal(`<h2>Comment for ${esc((st.first+' '+(st.last||'')).trim())}</h2><p class="mute" style="margin-top:0">${esc(it.title)}</p>
        <label for="wcmt">Your comment</label><textarea id="wcmt" maxlength="400" placeholder="e.g. Great graph. Add units to your table headings." style="min-height:110px">${esc(cur)}</textarea>
        <p class="small mute" style="margin:6px 0 0">${esc(st.first)} sees this on their page, under this piece of work${liveUrl()?'':' (after you copy and resend their link)'}.</p>
-       <div class="row" style="margin-top:16px"><button class="pri" id="wcy">Save</button><button id="wcn">Cancel</button>${cur?'<button class="danger" id="wcd" style="margin-left:auto">Remove comment</button>':''}</div>`);
+       <div class="row" style="margin-top:16px"><button class="pri" data-save id="wcy">Save</button><button id="wcn">Cancel</button>${cur?'<button class="danger" id="wcd" style="margin-left:auto">Remove comment</button>':''}</div>`);
       const put=v=>{W.notes=W.notes||{};W.notes[it.id]=W.notes[it.id]||{};if(v)W.notes[it.id][st.id]=v;else{delete W.notes[it.id][st.id];if(!Object.keys(W.notes[it.id]).length)delete W.notes[it.id]}save();close();render();scheduleLive(c)};
       $('#wcy').onclick=()=>put($('#wcmt').value.trim().slice(0,400));$('#wcn').onclick=close;if($('#wcd'))$('#wcd').onclick=()=>put('');
       $('#wcmt').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('#wcy').click()}},
